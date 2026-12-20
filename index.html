@@ -1431,10 +1431,17 @@
                         <!-- Coluna do Player -->
                         <div class="series-player-main">
                             <div class="series-video-box">
-                                <iframe id="series-player-iframe" src="" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
+                                <iframe id="series-player-iframe" src="" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
                             </div>
-
-
+                            <div class="series-actions-bar" style="justify-content: space-between; align-items: center;">
+                                <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0; line-height: 1.4;">
+                                    Travou ou deu <strong style="color: var(--text-main);">Erro 232011</strong>? Desative o escudo do navegador (Brave/Opera), extensões de AdBlock ou ative o <strong style="color: var(--text-main);">DNS Seguro</strong> (Google/Cloudflare) nas configurações do navegador.
+                                </p>
+                                <div style="display: flex; gap: 8px; flex-shrink: 0;">
+                                    <button type="button" class="btn-player-action btn-player-newtab" onclick="reloadSeriesPlayer()">Recarregar player</button>
+                                    <a id="series-open-tab-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-player-action btn-player-newtab">Abrir em nova aba</a>
+                                </div>
+                            </div>
                         </div>
 
                         <!-- Barra Lateral (Temporada e Episódios) -->
@@ -2443,6 +2450,15 @@
 
             if (shouldScroll) {
                 document.getElementById('series-player-section').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function reloadSeriesPlayer() {
+            const iframe = document.getElementById('series-player-iframe');
+            if (iframe && iframe.src && iframe.src !== 'about:blank') {
+                const currentSrc = iframe.src;
+                iframe.src = '';
+                setTimeout(() => { iframe.src = currentSrc; }, 120);
             }
         }
 
