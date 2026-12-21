@@ -1820,7 +1820,7 @@
                 ano: "2005",
                 categoria: "animacao",
                 catLabel: "Animação / Fantasia",
-                id: "1dp0kLps3Ck3iowUCG_puGB7KyYF30X6w",
+                embedUrl: "https://bysebuho.com/e/tq7mfo0sm7ja/a-n0iv4-c4d4v3r-32478-0238",
                 capa: "https://image.tmdb.org/t/p/w500/mjG4QWuWLb5CZur9ek8eRha2B5I.jpg"
             },
             {
@@ -1903,8 +1903,8 @@
             const grid = document.getElementById('movies-grid');
             grid.innerHTML = '';
             list.forEach(movie => {
-                const previewUrl = `https://drive.google.com/file/d/${movie.id}/preview`;
-                const downloadUrl = `https://drive.google.com/uc?export=download&id=${movie.id}`;
+                const previewUrl = movie.embedUrl ? movie.embedUrl : `https://drive.google.com/file/d/${movie.id}/preview`;
+                const downloadUrl = movie.id ? `https://drive.google.com/uc?export=download&id=${movie.id}` : '';
 
                 grid.innerHTML += `
                     <div class="movie-card">
@@ -2194,7 +2194,7 @@
                     titulo: "Pretty Little Liars",
                     ano: "2010–2017",
                     criadores: "I. Marlene King",
-                    statusSerie: "1ª e 2ª Temporadas (47 Eps.)",
+                    statusSerie: "1ª, 2ª e 3ª Temporadas (72 Eps.)",
                     idioma: "Legendado / Dublado",
                     categoriaLabel: "Série • Mistério / Suspense",
                     capa: "https://image.tmdb.org/t/p/w500/roV1LuLGgbKyTO6vhQOf7nZSHUm.jpg",
@@ -2260,6 +2260,37 @@
                                 { code: "2x23", nome: "Episódio 23 — O Que Está nos Olhos", embedUrl: "https://bysebuho.com/e/kpde5lagyfse/pr377y-l177l3-l14r5-502e23-77341" },
                                 { code: "2x24", nome: "Episódio 24 — Se Estas Bonecas Falassem", embedUrl: "https://bysebuho.com/e/swbon7vi1dc7/pr377y-l177l3-l14r5-502e24-77341" },
                                 { code: "2x25", nome: "Episódio 25 — Desmascarada", embedUrl: "https://bysebuho.com/e/ifh4hwz309ga/pr377y-l177l3-l14r5-502e25-77341" }
+                            ]
+                        },
+                        {
+                            season: 3,
+                            label: "3ª Temporada",
+                            episodios: [
+                                { code: "3x01", nome: "Episódio 01 — Aconteceu 'Aquela Noite'", embedUrl: "https://bysebuho.com/e/fq22p6lrd26o/pr377y-l177l3-l14r5-503e01-77341" },
+                                { code: "3x02", nome: "Episódio 02 — Sangue é o Novo Preto", embedUrl: "https://bysebuho.com/e/wvwy57kp30yv/pr377y-l177l3-l14r5-503e02-77341" },
+                                { code: "3x03", nome: "Episódio 03 — O Reino dos Cegos", embedUrl: "https://bysebuho.com/e/ku3kgxj2e9lt/pr377y-l177l3-l14r5-503e03-77341" },
+                                { code: "3x04", nome: "Episódio 04 — Aves de Mesma Plumagem", embedUrl: "https://bysebuho.com/e/p34wwtovvnzr/pr377y-l177l3-l14r5-503e04-77341" },
+                                { code: "3x05", nome: "Episódio 05 — Aquela Garota é Veneno", embedUrl: "https://bysebuho.com/e/uc9t3mu8yjhj/pr377y-l177l3-l14r5-503e05-77341" },
+                                { code: "3x06", nome: "Episódio 06 — Os Restos da 'A'", embedUrl: "https://bysebuho.com/e/i91ecb3fhat0/pr377y-l177l3-l14r5-503e06-77341" },
+                                { code: "3x07", nome: "Episódio 07 — Louca", embedUrl: "https://bysebuho.com/e/x9dolnb8at1y/pr377y-l177l3-l14r5-503e07-77341" },
+                                { code: "3x08", nome: "Episódio 08 — Beijos Roubados", embedUrl: "https://bysebuho.com/e/f7ypo4z81njk/pr377y-l177l3-l14r5-503e08-77341" },
+                                { code: "3x09", nome: "Episódio 09 — O Jogo de Kahn", embedUrl: "https://bysebuho.com/e/j4p4664e383u/pr377y-l177l3-l14r5-503e09-77341" },
+                                { code: "3x10", nome: "Episódio 10 — O Que Está por Baixo", embedUrl: "https://bysebuho.com/e/uv51pztk2w6j/pr377y-l177l3-l14r5-503e010-77341" },
+                                { code: "3x11", nome: "Episódio 11 — Assustadora", embedUrl: "https://bysebuho.com/e/8mw4rxek3zer/pr377y-l177l3-l14r5-503e011-77341" },
+                                { code: "3x12", nome: "Episódio 12 — A Dama de Negro", embedUrl: "https://bysebuho.com/e/mbz4inhoof2y/pr377y-l177l3-l14r5-503e012-77341" },
+                                { code: "3x13", nome: "Episódio 13 — Este Trem Sombrio", embedUrl: "https://bysebuho.com/e/d1gkw0e996q5/pr377y-l177l3-l14r5-503e013-77341" },
+                                { code: "3x14", nome: "Episódio 14 — Ela Agora Está Melhor", embedUrl: "https://bysebuho.com/e/f111sogvgd1f/pr377y-l177l3-l14r5-503e014-77341" },
+                                { code: "3x15", nome: "Episódio 15 — Mona Mania", embedUrl: "https://bysebuho.com/e/zphyu6q14p8d/pr377y-l177l3-l14r5-503e015-77341" },
+                                { code: "3x16", nome: "Episódio 16 — A Miséria Adora Companhia", embedUrl: "https://bysebuho.com/e/w5zzipxubzot/pr377y-l177l3-l14r5-503e016-77341" },
+                                { code: "3x17", nome: "Episódio 17 — Fora da Frigideira, Dentro do Inferno", embedUrl: "https://bysebuho.com/e/yucr6jly4g22/pr377y-l177l3-l14r5-503e017-77341" },
+                                { code: "3x18", nome: "Episódio 18 — Mortal para Mim", embedUrl: "https://bysebuho.com/e/wftl5p201c9k/pr377y-l177l3-l14r5-503e018-77341" },
+                                { code: "3x19", nome: "Episódio 19 — O Que Acontece com os Corações Partidos", embedUrl: "https://bysebuho.com/e/l96197cm8czy/pr377y-l177l3-l14r5-503e019-77341" },
+                                { code: "3x20", nome: "Episódio 20 — Água Quente", embedUrl: "https://bysebuho.com/e/v7xdk42fb8jq/pr377y-l177l3-l14r5-503e020-77341" },
+                                { code: "3x21", nome: "Episódio 21 — Fora de Vista, Fora da Mente", embedUrl: "https://bysebuho.com/e/zyqstbmdyvu8/pr377y-l177l3-l14r5-503e021-77341" },
+                                { code: "3x22", nome: "Episódio 22 — O Círculo Não Será Quebrado", embedUrl: "https://bysebuho.com/e/evy25sipbxzn/pr377y-l177l3-l14r5-503e022-77341" },
+                                { code: "3x23", nome: "Episódio 23 — Eu Sou Sua Boneca", embedUrl: "https://bysebuho.com/e/6znwo20x6vta/pr377y-l177l3-l14r5-503e023-77341" },
+                                { code: "3x24", nome: "Episódio 24 — Um Jogo Perigoso", embedUrl: "https://bysebuho.com/e/gytty8hxfvje/pr377y-l177l3-l14r5-503e024-77341" },
+                                { code: "3x25", nome: "Episódio 25 — Especial de Halloween / Extra", embedUrl: "https://bysebuho.com/e/cdn82ohjc152/pr377y-l177l3-l14r5-503e025-77341" }
                             ]
                         }
                     ]
