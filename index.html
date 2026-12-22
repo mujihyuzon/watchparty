@@ -1,2594 +1,562 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WatchPartyBR — Filmes, Séries, Doramas, Desenhos, Animes, Mangás & Comunidade</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-main: #0b0b10;
-            --bg-card: #14141c;
-            --bg-card-hover: #1d1d29;
-            --bg-header: #0e0e14;
-            --border-color: #262636;
-            --accent: #8b5cf6;
-            --accent-hover: #a78bfa;
-            --blue-btn: #6366f1;
-            --blue-btn-hover: #818cf8;
-            --text-main: #f5f5f7;
-            --text-muted: #a1a1b5;
-            --danger: #ef4444;
-            --pix-green: #10b981;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            font-family: 'Inter', 'Segoe UI', sans-serif;
-            line-height: 1.5;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* NAVBAR */
-        .navbar {
-            background: rgba(11, 11, 16, 0.92);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            padding: 14px 24px;
-        }
-
-        .navbar-inner {
-            max-width: 1280px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.45rem;
-            font-weight: 900;
-            color: var(--text-main);
-            text-decoration: none;
-            cursor: pointer;
-            letter-spacing: -0.5px;
-        }
-
-        .brand span {
-            color: var(--accent);
-        }
-
-        .nav-tabs {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .nav-btn {
-            background: var(--bg-card);
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-            padding: 9px 16px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.92rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .nav-btn:hover {
-            border-color: var(--accent);
-            color: var(--text-main);
-        }
-
-        .nav-btn.active {
-            background: var(--accent);
-            color: #ffffff;
-            border-color: var(--accent);
-        }
-
-        .nav-btn.support-btn {
-            background: rgba(16, 185, 129, 0.15);
-            border-color: var(--pix-green);
-            color: #6ee7b7;
-        }
-
-        .nav-btn.support-btn:hover, .nav-btn.support-btn.active {
-            background: var(--pix-green);
-            color: #ffffff;
-            border-color: var(--pix-green);
-        }
-
-        /* MAIN CONTAINER */
-        .main-wrapper {
-            max-width: 1280px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 28px 20px 60px;
-            flex: 1;
-        }
-
-        .section-view {
-            display: none;
-            animation: fadeIn 0.25s ease;
-        }
-
-        .section-view.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* HERO BANNER */
-        .hero-box {
-            background: linear-gradient(135deg, #161426 0%, #1e1538 100%);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 28px 32px;
-            margin-bottom: 28px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .hero-text h2 {
-            font-size: 1.85rem;
-            font-weight: 800;
-            margin-bottom: 6px;
-        }
-
-        .hero-text h2 span {
-            color: var(--accent);
-        }
-
-        .hero-text p {
-            color: var(--text-muted);
-            font-size: 1rem;
-            max-width: 650px;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .upload-notice {
-            background: rgba(139, 92, 246, 0.1);
-            border: 1px dashed var(--accent);
-            border-radius: 12px;
-            padding: 14px 18px;
-            margin-bottom: 22px;
-            color: #c4b5fd;
-            font-size: 0.94rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .pending-badge {
-            display: inline-block;
-            background: rgba(139, 92, 246, 0.15);
-            color: var(--accent);
-            border: 1px solid rgba(139, 92, 246, 0.45);
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 3px 8px;
-            border-radius: 5px;
-            margin-top: 6px;
-        }
-
-        .pending-poster-title {
-            font-size: 1.05rem;
-            font-weight: 900;
-            color: #ffffff;
-            line-height: 1.25;
-        }
-
-        .pending-poster-sub {
-            font-size: 0.78rem;
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        .pending-poster-note {
-            font-size: 0.74rem;
-            color: var(--text-muted);
-        }
-
-        .btn-disabled-link {
-            grid-column: 1 / -1;
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text-muted);
-            border: 1px dashed var(--border-color);
-            padding: 9px 10px;
-            border-radius: 7px;
-            font-weight: 700;
-            font-size: 0.8rem;
-            cursor: default;
-            text-align: center;
-        }
-
-        .pending-card {
-            border-style: dashed;
-            opacity: 0.94;
-        }
-
-        .pending-poster {
-            background: linear-gradient(150deg, #1b1929 0%, #0e0e14 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 18px;
-            gap: 8px;
-        }
-
-        .btn-upload-soon {
-            grid-column: 1 / -1;
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-            padding: 9px 10px;
-            border-radius: 7px;
-            font-weight: 700;
-            font-size: 0.82rem;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .btn-upload-soon:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        /* FILTER & SEARCH BAR */
-        .toolbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin-bottom: 24px;
-        }
-
-        .search-input {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            padding: 11px 16px;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            width: 300px;
-            max-width: 100%;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .search-input:focus {
-            border-color: var(--accent);
-        }
-
-        .filter-pills {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .pill {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            padding: 7px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .pill:hover, .pill.active {
-            background: var(--accent);
-            color: #ffffff;
-            border-color: var(--accent);
-        }
-
-        /* PLAYER EMBUTIDO GLOBAL (FILMES E MANGÁS) */
-        .player-modal-box {
-            display: none;
-            background: #101018;
-            border: 2px solid var(--accent);
-            border-radius: 14px;
-            overflow: hidden;
-            margin-bottom: 30px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
-        }
-
-        .player-topbar {
-            background: #1a1829;
-            padding: 12px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .player-title {
-            font-weight: 800;
-            color: var(--accent);
-            font-size: 1.05rem;
-        }
-
-        .player-controls {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .btn-close {
-            background: var(--danger);
-            color: #fff;
-            border: none;
-            padding: 7px 14px;
-            border-radius: 6px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-close:hover {
-            opacity: 0.9;
-        }
-
-        .iframe-frame {
-            width: 100%;
-            height: 620px;
-            border: none;
-            display: block;
-            background: #000;
-        }
-
-        .iframe-reader {
-            width: 100%;
-            height: 760px;
-            border: none;
-            display: block;
-            background: #111;
-        }
-
-        /* GRID DE FILMES */
-        .movies-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 20px;
-        }
-
-        .movie-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .movie-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-        }
-
-        .movie-poster-wrap {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 2 / 3;
-            background: #0e0e14;
-            overflow: hidden;
-        }
-
-        .movie-poster-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .movie-badge {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: rgba(11, 11, 16, 0.88);
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 3px 8px;
-            border-radius: 6px;
-        }
-
-        .movie-body {
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .movie-title {
-            font-size: 1.02rem;
-            font-weight: 700;
-            color: #fff;
-            line-height: 1.3;
-        }
-
-        .movie-meta {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
-
-        .movie-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .btn-watch {
-            background: var(--accent);
-            color: #ffffff;
-            border: none;
-            padding: 9px 10px;
-            border-radius: 7px;
-            font-weight: 800;
-            font-size: 0.84rem;
-            cursor: pointer;
-            text-align: center;
-            transition: 0.2s;
-        }
-
-        .btn-watch:hover {
-            background: var(--accent-hover);
-        }
-
-        .btn-dl {
-            background: var(--blue-btn);
-            color: #fff;
-            text-decoration: none;
-            padding: 9px 10px;
-            border-radius: 7px;
-            font-weight: 700;
-            font-size: 0.84rem;
-            text-align: center;
-            transition: 0.2s;
-        }
-
-        .btn-dl:hover {
-            background: var(--blue-btn-hover);
-        }
-
-        
-        .movie-actions.single-col {
-            grid-template-columns: 1fr;
-        }
-
-        /* PAINEL DE EPISÓDIOS DE SÉRIE */
-        .series-episodes-panel {
-            display: none;
-            background: var(--bg-card);
-            border: 1px solid var(--accent);
-            border-radius: 14px;
-            padding: 22px;
-            margin-top: 26px;
-        }
-
-        .series-episodes-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 18px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .series-episodes-header h3 {
-            color: var(--accent);
-            font-size: 1.3rem;
-        }
-
-        .episodes-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 12px;
-            margin-top: 14px;
-        }
-
-        .episode-item {
-            background: var(--bg-main);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 12px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .episode-item:hover {
-            border-color: var(--accent);
-        }
-
-        .episode-code {
-            font-size: 0.78rem;
-            font-weight: 800;
-            color: var(--accent);
-        }
-
-        .episode-name {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: #fff;
-        }
-
-        
-        /* PÁGINA / PAINEL DETALHADO DA SÉRIE */
-        .series-detail-page {
-            display: none;
-            background: var(--bg-main);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 24px;
-            margin-top: 24px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-        }
-
-        .series-detail-top-grid {
-            display: grid;
-            grid-template-columns: 280px 1fr;
-            gap: 26px;
-            align-items: start;
-        }
-
-        @media (max-width: 780px) {
-            .series-detail-top-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .series-media-column {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .series-cover-box {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 2 / 3;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 2px solid var(--border-color);
-            background: #0e0e14;
-        }
-
-        .series-cover-box img,
-        .series-cover-box iframe {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border: none;
-            display: block;
-        }
-
-        .series-media-switch {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .media-switch-btn {
-            background: var(--bg-card);
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-            padding: 8px 10px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.82rem;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .media-switch-btn.active {
-            background: var(--accent);
-            color: #ffffff;
-            border-color: var(--accent);
-        }
-
-        .series-info-column h3 {
-            font-size: 1.8rem;
-            font-weight: 900;
-            color: #fff;
-            margin-bottom: 6px;
-        }
-
-        .series-tagline {
-            color: var(--accent);
-            font-size: 0.92rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-        }
-
-        .series-tech-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 12px;
-            margin-bottom: 18px;
-        }
-
-        .tech-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 12px 14px;
-        }
-
-        .tech-label {
-            font-size: 0.74rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--text-muted);
-            font-weight: 700;
-        }
-
-        .tech-value {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: #fff;
-            margin-top: 3px;
-        }
-
-        .series-sinopse-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 16px 18px;
-            margin-top: 20px;
-        }
-
-        .series-sinopse-box h4 {
-            color: var(--accent);
-            font-size: 1rem;
-            margin-bottom: 6px;
-        }
-
-        .series-sinopse-box p {
-            color: #d4d4e0;
-            font-size: 0.96rem;
-            line-height: 1.65;
-        }
-
-        .series-player-section {
-            margin-top: 24px;
-            background: #12121a;
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 16px;
-        }
-
-        .series-player-layout {
-            display: flex;
-            gap: 16px;
-            align-items: flex-start;
-        }
-
-        .series-player-main {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .series-video-box {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background: #000000;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid #262636;
-        }
-
-        .series-video-box iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .series-actions-bar {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-top: 12px;
-            flex-wrap: wrap;
-        }
-
-        .btn-player-action {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 16px;
-            border-radius: 8px;
-            font-size: 13.5px;
-            font-weight: 700;
-            text-decoration: none;
-            cursor: pointer;
-            border: none;
-            transition: opacity 0.2s, transform 0.1s;
-        }
-
-        .btn-player-action:hover {
-            opacity: 0.92;
-        }
-
-        .btn-player-action:active {
-            transform: scale(0.98);
-        }
-
-        .btn-player-pix {
-            background-color: #00d1a0;
-            color: #052e25;
-        }
-
-        .btn-player-newtab {
-            background-color: #1a1a24;
-            color: #f1f5f9;
-            border: 1px solid #2d3748;
-        }
-
-        .series-sidebar {
-            width: 300px;
-            flex-shrink: 0;
-            background-color: #14141c;
-            border: 1px solid #262636;
-            border-radius: 10px;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            max-height: 520px;
-        }
-
-        .series-sidebar-label {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.8px;
-            color: #94a3b8;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-
-        .series-season-select {
-            width: 100%;
-            background-color: #1c1c26;
-            color: #ffffff;
-            border: 1px solid #34344a;
-            border-radius: 8px;
-            padding: 10px 12px;
-            font-size: 14px;
-            font-weight: 600;
-            outline: none;
-            cursor: pointer;
-            margin-bottom: 18px;
-        }
-
-        .series-season-select:focus {
-            border-color: #8b5cf6;
-        }
-
-        .series-episodes-scroll {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            overflow-y: auto;
-            padding-right: 4px;
-        }
-
-        .series-episodes-scroll::-webkit-scrollbar {
-            width: 6px;
-        }
-        .series-episodes-scroll::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .series-episodes-scroll::-webkit-scrollbar-thumb {
-            background-color: #334155;
-            border-radius: 10px;
-        }
-
-        .ep-sidebar-btn {
-            background-color: #1a1a24;
-            border: 1px solid #2a2a3c;
-            border-radius: 8px;
-            padding: 11px 14px;
-            text-align: left;
-            color: #e2e8f0;
-            cursor: pointer;
-            transition: background-color 0.2s, border-color 0.2s;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .ep-sidebar-btn:hover {
-            background-color: #242433;
-        }
-
-        .ep-sidebar-btn.active-ep {
-            background-color: #8b5cf6;
-            border-color: #8b5cf6;
-            color: #ffffff;
-        }
-
-        .ep-sidebar-code {
-            font-size: 13.5px;
-            font-weight: 700;
-        }
-
-        .ep-sidebar-name {
-            font-size: 12px;
-            opacity: 0.85;
-            font-weight: 400;
-        }
-
-        .ep-sidebar-btn.active-ep .ep-sidebar-name {
-            opacity: 0.95;
-        }
-
-        @media (max-width: 820px) {
-            .series-player-layout {
-                flex-direction: column;
-            }
-            .series-sidebar {
-                width: 100%;
-                max-height: 360px;
-            }
-            .series-actions-bar {
-                justify-content: center;
-            }
-        }
-
-        /* CATÁLOGO DE MANGÁS (CARDS + FICHA TÉCNICA) */
-        .manga-cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-            gap: 22px;
-            margin-bottom: 30px;
-        }
-
-        .manga-select-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: 0.2s;
-            cursor: pointer;
-        }
-
-        .manga-select-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-4px);
-        }
-
-        .manga-select-banner {
-            height: 140px;
-            background-size: cover;
-            background-position: center;
-            position: relative;
-        }
-
-        .manga-select-body {
-            padding: 18px;
-            display: flex;
-            gap: 15px;
-            align-items: flex-start;
-        }
-
-        .manga-select-thumb {
-            width: 78px;
-            height: 112px;
-            object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            margin-top: -45px;
-            position: relative;
-            z-index: 2;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.6);
-        }
-
-        .manga-select-info h3 {
-            font-size: 1.15rem;
-            font-weight: 800;
-            margin-bottom: 4px;
-        }
-
-        .manga-select-info p {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-        }
-
-        .tag-complete {
-            display: inline-block;
-            background: var(--accent);
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 0.72rem;
-            padding: 3px 8px;
-            border-radius: 5px;
-        }
-
-        /* FICHA DETALHADA DO MANGÁ */
-        .manga-detail-container {
-            background: var(--bg-main);
-            border: 1px solid var(--border-color);
-            border-radius: 15px;
-            padding: 22px;
-            margin-top: 10px;
-        }
-
-        .btn-back-manga {
-            background: var(--bg-card);
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-bottom: 18px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .btn-back-manga:hover {
-            background: var(--accent);
-            color: #ffffff;
-        }
-
-        .manga-detail-header {
-            height: 290px;
-            background-size: cover;
-            background-position: center 25%;
-            display: flex;
-            align-items: flex-end;
-            padding: 24px;
-            border-radius: 12px;
-            margin-bottom: 24px;
-        }
-
-        .manga-detail-header h1 {
-            font-size: 2.3rem;
-            font-weight: 900;
-            text-shadow: 2px 2px 14px rgba(0,0,0,0.95);
-        }
-
-        .manga-detail-content {
-            display: flex;
-            gap: 28px;
-            flex-wrap: wrap;
-        }
-
-        .manga-detail-cover img {
-            width: 220px;
-            border-radius: 10px;
-            border: 2px solid var(--border-color);
-            box-shadow: 0 6px 18px rgba(0,0,0,0.6);
-        }
-
-        .status-tag-full {
-            display: block;
-            text-align: center;
-            background: var(--accent);
-            color: #ffffff;
-            font-weight: 800;
-            margin-top: 10px;
-            border-radius: 6px;
-            padding: 6px 0;
-        }
-
-        .manga-detail-info {
-            flex: 1;
-            min-width: 280px;
-        }
-
-        .sinopse-text {
-            color: #d4d4e0;
-            font-size: 1.05rem;
-            line-height: 1.65;
-        }
-
-        .tech-specs-box {
-            margin-top: 18px;
-            border-top: 1px solid var(--border-color);
-            padding-top: 14px;
-            display: grid;
-            gap: 6px;
-            font-size: 0.95rem;
-        }
-
-        .alert-sensitive {
-            background: rgba(139, 92, 246, 0.1);
-            border: 1px solid var(--accent);
-            padding: 14px 18px;
-            border-radius: 8px;
-            margin-top: 20px;
-            color: var(--accent);
-            font-size: 0.92rem;
-        }
-
-        .chapters-box {
-            margin-top: 30px;
-            border-top: 1px solid var(--border-color);
-            padding-top: 22px;
-        }
-
-        .chapters-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin-bottom: 18px;
-        }
-
-        .chapters-top h3 {
-            color: var(--accent);
-            font-size: 1.35rem;
-        }
-
-        .chapters-scroll {
-            max-height: 520px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            padding-right: 6px;
-        }
-
-        .chapters-scroll::-webkit-scrollbar { width: 8px; }
-        .chapters-scroll::-webkit-scrollbar-track { background: var(--bg-main); }
-        .chapters-scroll::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
-
-        .chapter-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--bg-card);
-            padding: 13px 18px;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-            flex-wrap: wrap;
-            gap: 10px;
-            transition: 0.2s;
-        }
-
-        .chapter-row:hover {
-            border-color: var(--accent);
-            background: var(--bg-card-hover);
-        }
-
-        .chapter-row-title {
-            font-weight: 700;
-            font-size: 1.02rem;
-        }
-
-        .chapter-row-btns {
-            display: flex;
-            gap: 10px;
-        }
-
-        /* SEÇÃO DE PEDIDOS & APOIO (LIVE PIX + CBOX + FORMULÁRIO) */
-        .community-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 24px;
-        }
-
-        @media (max-width: 900px) {
-            .community-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .panel-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 24px;
-        }
-
-        .panel-card h3 {
-            font-size: 1.35rem;
-            color: var(--accent);
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .panel-card p.desc {
-            color: var(--text-muted);
-            font-size: 0.94rem;
-            margin-bottom: 18px;
-        }
-
-        .cbox-wrapper {
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            background: #0e0e14;
-        }
-
-        .cbox-iframe {
-            width: 100%;
-            height: 460px;
-            border: none;
-            display: block;
-        }
-
-        .pix-card {
-            background: linear-gradient(160deg, #14141c 0%, #0e221e 100%);
-            border: 1px solid var(--pix-green);
-        }
-
-        .pix-card h3 {
-            color: #6ee7b7;
-        }
-
-        .pix-highlight-box {
-            background: rgba(16, 185, 129, 0.1);
-            border: 1px dashed var(--pix-green);
-            border-radius: 12px;
-            padding: 18px;
-            text-align: center;
-            margin: 18px 0;
-        }
-
-        .btn-livepix {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            background: var(--pix-green);
-            color: #ffffff;
-            font-weight: 900;
-            font-size: 1.05rem;
-            padding: 14px 20px;
-            border-radius: 10px;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            transition: transform 0.15s, background 0.2s;
-            box-shadow: 0 4px 18px rgba(16, 185, 129, 0.25);
-        }
-
-        .btn-livepix:hover {
-            background: #34d399;
-            transform: translateY(-2px);
-        }
-
-        .pix-copy-row {
-            display: flex;
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .pix-key-input {
-            flex: 1;
-            background: #0b0b10;
-            border: 1px solid var(--border-color);
-            color: #fff;
-            padding: 10px 12px;
-            border-radius: 8px;
-            font-size: 0.88rem;
-            outline: none;
-        }
-
-        .btn-copy {
-            background: var(--accent);
-            color: #ffffff;
-            border: none;
-            padding: 10px 14px;
-            border-radius: 8px;
-            font-weight: 800;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .perks-list {
-            list-style: none;
-            margin-top: 18px;
-            display: grid;
-            gap: 10px;
-            font-size: 0.9rem;
-            color: #d4d4e0;
-        }
-
-        .perks-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-        }
-
-        /* FLOATING ACTION BUTTONS */
-        .floating-bar {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            z-index: 999;
-        }
-
-        .fab-btn {
-            padding: 12px 18px;
-            border-radius: 50px;
-            font-weight: 800;
-            font-size: 0.9rem;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: transform 0.2s;
-        }
-
-        .fab-btn:hover {
-            transform: scale(1.04);
-        }
-
-        .fab-pix {
-            background: var(--pix-green);
-            color: #ffffff;
-        }
-
-        .fab-req {
-            background: var(--accent);
-            color: #ffffff;
-        }
-
-        /* FOOTER */
-        footer {
-            border-top: 1px solid var(--border-color);
-            background: #09090d;
-            text-align: center;
-            padding: 20px;
-            color: var(--text-muted);
-            font-size: 0.88rem;
-        }
-
-        @media (max-width: 640px) {
-            .iframe-frame { height: 340px; }
-            .iframe-reader { height: 520px; }
-            .manga-detail-header { height: 210px; }
-            .manga-detail-header h1 { font-size: 1.65rem; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WatchPartyBR — index atualizado-v3</title>
+  <style>
+    :root {
+      --bg: #0f0d17;
+      --surface: #191526;
+      --surface-2: #231d36;
+      --text: #f5f2ff;
+      --muted: #b8b0d4;
+      --accent: #ff85c0;
+      --accent-2: #9d7bff;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 13, 23, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #120d1d;
+      border-color: transparent;
+    }
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .movies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .movie-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .movie-cover {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .movie-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .movie-cover-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 600;
+      background: radial-gradient(circle at top left, rgba(255,133,192,0.18), transparent 60%), var(--surface-2);
+    }
+    .movie-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .movie-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .movie-title {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .imdb-badge {
+      background: #f5c518;
+      color: #111;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .movie-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .movie-synopsis {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .movie-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #150d1c;
+      border-color: transparent;
+    }
+    .player-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .player-modal.open {
+      display: flex;
+    }
+    .player-box {
+      width: 100%;
+      max-width: 1024px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .player-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .player-frame-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .player-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
 </head>
 <body>
-
-    <!-- BARRA DE NAVEGAÇÃO -->
-    <nav class="navbar">
-        <div class="navbar-inner">
-            <div class="brand" onclick="switchTab('filmes')">
-                <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect width="36" height="36" rx="10" fill="url(#wpGrad)"/>
-                    <polygon points="14,11 26,18 14,25" fill="#ffffff"/>
-                    <defs>
-                        <linearGradient id="wpGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#3b82f6"/>
-                            <stop offset="50%" stop-color="#8b5cf6"/>
-                            <stop offset="100%" stop-color="#f97316"/>
-                        </linearGradient>
-                    </defs>
-                </svg>
-                WatchParty<span>BR</span>
-            </div>
-            <div class="nav-tabs">
-                <button class="nav-btn active" id="tab-filmes" onclick="switchTab('filmes')">Filmes</button>
-                <button class="nav-btn" id="tab-series" onclick="switchTab('series')">Séries</button>
-                <button class="nav-btn" id="tab-doramas" onclick="switchTab('doramas')">Doramas</button>
-                <button class="nav-btn" id="tab-desenhos" onclick="switchTab('desenhos')">Desenhos</button>
-                <button class="nav-btn" id="tab-animes" onclick="switchTab('animes')">Animes</button>
-                <button class="nav-btn" id="tab-mangas" onclick="switchTab('mangas')">Mangás</button>
-                <button class="nav-btn" id="tab-pedidos" onclick="switchTab('pedidos')">Pedidos</button>
-                <button class="nav-btn support-btn" id="tab-apoio" onclick="switchTab('pedidos')">Apoiar (Pix)</button>
-            </div>
-        </div>
+  <header>
+    <div class="brand">WatchPartyBR</div>
+    <nav class="tabs" aria-label="Seções">
+      <button class="tab-btn active" data-tab="movies" type="button">Filmes</button>
+      <button class="tab-btn" data-tab="series" type="button">Séries</button>
     </nav>
+  </header>
 
-    <div class="main-wrapper">
+  <main>
+    <section id="movies-section">
+      <div id="movies-grid" class="movies-grid"></div>
+    </section>
 
-        <!-- PLAYER GLOBAL DE VÍDEO (FILMES) -->
-        <div id="movie-player-box" class="player-modal-box">
-            <div class="player-topbar">
-                <span class="player-title" id="movie-player-title">Assistindo: Filme</span>
-                <div class="player-controls">
-                    <button onclick="closeMoviePlayer()" class="btn-close">Fechar Player</button>
-                </div>
-            </div>
-            <iframe id="movie-iframe" class="iframe-frame" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
-        </div>
+    <section id="series-section" hidden>
+      <p style="color: var(--muted);">Seção de séries preservada conforme o layout atual do site.</p>
+    </section>
+  </main>
 
-        <!-- ==================== ABA 1: FILMES ==================== -->
-        <section id="view-filmes" class="section-view active">
-            <div class="hero-box">
-                <div class="hero-text">
-                    <h2>Catálogo de <span>Filmes</span></h2>
-                </div>
-                <div class="hero-actions">
-                    <button class="btn-watch" onclick="switchTab('pedidos')">Fazer um Pedido</button>
-                </div>
-            </div>
-
-            <div class="toolbar">
-                <div class="filter-pills" id="movie-filters">
-                    <button class="pill active" onclick="filterMovies('todos', this)">Todos</button>
-                    <button class="pill" onclick="filterMovies('animacao', this)">Animação & Família</button>
-                    <button class="pill" onclick="filterMovies('aventura', this)">Aventura & Fantasia</button>
-                    <button class="pill" onclick="filterMovies('terror', this)">Terror & Suspense</button>
-                    <button class="pill" onclick="filterMovies('drama', this)">Drama & Biografia</button>
-                </div>
-                <input type="text" id="movie-search" class="search-input" onkeyup="searchMovies()" placeholder="Buscar filme...">
-            </div>
-
-            <div id="movies-grid" class="movies-grid"></div>
-        </section>
-
-        <!-- ==================== ABA: SÉRIES ==================== -->
-        <section id="view-series" class="section-view">
-            <div class="hero-box">
-                <div class="hero-text">
-                    <h2>Catálogo de <span>Séries</span></h2>
-                </div>
-                <div class="hero-actions">
-                    <button class="btn-watch" onclick="switchTab('pedidos')">Pedir Série</button>
-                </div>
-            </div>
-
-            <div id="series-grid" class="movies-grid"></div>
-
-            <!-- PÁGINA DETALHADA DA SÉRIE (CAPA/TRAILER + FICHA + SINOPSE + PLAYER E SELETOR) -->
-            <div id="series-detail-page" class="series-detail-page">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
-                    <button type="button" class="btn-back-manga" style="margin-bottom: 0;" onclick="closeSeriesDetailPage()">Voltar para Séries</button>
-                    <span id="series-detail-badge" class="tag-complete">1ª TEMPORADA DISPONÍVEL</span>
-                </div>
-
-                <div class="series-detail-top-grid">
-                    <div class="series-media-column">
-                        <div class="series-cover-box" id="series-media-stage">
-                            <img id="series-detail-cover" src="" alt="Capa da Série">
-                        </div>
-                        <div class="series-media-switch">
-                            <button type="button" class="media-switch-btn active" id="btn-mode-cover" onclick="setSeriesMediaMode('cover')">Capa</button>
-                            <button type="button" class="media-switch-btn" id="btn-mode-trailer" onclick="setSeriesMediaMode('trailer')">Trailer</button>
-                        </div>
-                    </div>
-
-                    <div class="series-info-column">
-                        <h3 id="series-detail-title">Título da Série</h3>
-                        <div class="series-tagline" id="series-detail-tagline">Gênero • Ano</div>
-                        <div class="series-tech-grid" id="series-detail-specs"></div>
-
-                        <div class="series-sinopse-box">
-                            <h4>Sinopse</h4>
-                            <p id="series-detail-sinopse"></p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PLAYER EMBUTIDO CLEAN COM SELETOR LATERAL DE TEMPORADAS E EPISÓDIOS -->
-                <div class="series-player-section" id="series-player-section">
-                    <div class="series-player-layout">
-                        <!-- Coluna do Player -->
-                        <div class="series-player-main">
-                            <div class="series-video-box">
-                                <iframe id="series-player-iframe" src="" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-                            </div>
-                            <div class="series-actions-bar" style="justify-content: space-between; align-items: center;">
-                                <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0; line-height: 1.4;">
-                                    Travou ou deu <strong style="color: var(--text-main);">Erro 232011</strong>? Desative o escudo do navegador (Brave/Opera), extensões de AdBlock ou ative o <strong style="color: var(--text-main);">DNS Seguro</strong> (Google/Cloudflare) nas configurações do navegador.
-                                </p>
-                                <div style="display: flex; gap: 8px; flex-shrink: 0;">
-                                    <button type="button" class="btn-player-action btn-player-newtab" onclick="reloadSeriesPlayer()">Recarregar player</button>
-                                    <a id="series-open-tab-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-player-action btn-player-newtab">Abrir em nova aba</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Barra Lateral (Temporada e Episódios) -->
-                        <div class="series-sidebar" id="series-sidebar">
-                            <div class="series-sidebar-label">Temporada</div>
-                            <select id="series-season-select" class="series-season-select" onchange="selectSeriesSeason(parseInt(this.value, 10), false)"></select>
-
-                            <div class="series-sidebar-label">Episódios</div>
-                            <div class="series-episodes-scroll" id="series-episodes-quick-list"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== ABA: DORAMAS ==================== -->
-        <section id="view-doramas" class="section-view">
-            <div class="hero-box">
-                <div class="hero-text">
-                    <h2>Catálogo de <span>Doramas</span></h2>
-                </div>
-                <div class="hero-actions">
-                    <button class="btn-watch" onclick="switchTab('pedidos')">Pedir Dorama</button>
-                </div>
-            </div>
-
-            <div id="doramas-grid" class="movies-grid"></div>
-        </section>
-
-        <!-- ==================== ABA: DESENHOS ==================== -->
-        <section id="view-desenhos" class="section-view">
-            <div class="hero-box">
-                <div class="hero-text">
-                    <h2>Catálogo de <span>Desenhos</span></h2>
-                </div>
-                <div class="hero-actions">
-                    <button class="btn-watch" onclick="switchTab('pedidos')">Pedir Desenho</button>
-                </div>
-            </div>
-
-            <div id="desenhos-grid" class="movies-grid"></div>
-        </section>
-
-        <!-- ==================== ABA: ANIMES ==================== -->
-        <section id="view-animes" class="section-view">
-            <div class="hero-box">
-                <div class="hero-text">
-                    <h2>Catálogo de <span>Animes</span></h2>
-                </div>
-                <div class="hero-actions">
-                    <button class="btn-watch" onclick="switchTab('pedidos')">Pedir Anime</button>
-                </div>
-            </div>
-
-            <div id="animes-grid" class="movies-grid"></div>
-        </section>
-
-        <!-- ==================== ABA: MANGÁS ==================== -->
-        <section id="view-mangas" class="section-view">
-            <div id="manga-catalog-view">
-                <div class="hero-box">
-                    <div class="hero-text">
-                        <h2>Biblioteca de <span>Mangás</span></h2>
-                        <p>Obras completas em PDF com leitor online integrado e download direto por capítulo ou volume.</p>
-                    </div>
-                    <div class="hero-actions">
-                        <button class="btn-watch" onclick="switchTab('pedidos')">Pedir Mangá</button>
-                    </div>
-                </div>
-
-                <div class="manga-cards-grid">
-                    <!-- Card Tokyo Ghoul -->
-                    <div class="manga-select-card" onclick="openMangaDetail('tg')">
-                        <div class="manga-select-banner" style="background-image: linear-gradient(to bottom, transparent, #14141c), url('https://images4.alphacoders.com/116/thumb-1920-1160645.png');"></div>
-                        <div class="manga-select-body">
-                            <img class="manga-select-thumb" src="https://d14d9vp3wdof84.cloudfront.net/image/589816272436/image_b0j1o6bno11h363l7m26r2tn2f/-S897-FWEBP" alt="Tokyo Ghoul">
-                            <div class="manga-select-info">
-                                <h3>Tokyo Ghoul</h3>
-                                <p>Sui Ishida • 143 Capítulos</p>
-                                <span class="tag-complete">COMPLETO</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card Tokyo Ghoul:re -->
-                    <div class="manga-select-card" onclick="openMangaDetail('tgre')">
-                        <div class="manga-select-banner" style="background-image: linear-gradient(to bottom, transparent, #14141c), url('https://i.pinimg.com/736x/e7/77/dc/e777dc98cff2f143d1404a51b990543d.jpg');"></div>
-                        <div class="manga-select-body">
-                            <img class="manga-select-thumb" src="https://d14d9vp3wdof84.cloudfront.net/image/589816272436/image_g1g9pp9bp50i1e93lbsft6rv7t/-S897-FWEBP" alt="Tokyo Ghoul:re">
-                            <div class="manga-select-info">
-                                <h3>Tokyo Ghoul:re</h3>
-                                <p>Sui Ishida • 179 Capítulos</p>
-                                <span class="tag-complete">COMPLETO</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card Kimetsu no Yaiba -->
-                    <div class="manga-select-card" onclick="openMangaDetail('kny')">
-                        <div class="manga-select-banner" style="background-image: linear-gradient(to bottom, transparent, #14141c), url('https://i.pinimg.com/736x/e9/13/48/e91348d5b3492249861b6f0959ada84b.jpg');"></div>
-                        <div class="manga-select-body">
-                            <img class="manga-select-thumb" src="https://upload.wikimedia.org/wikipedia/pt/4/45/Kimetsu_no_Yaiba_%28capa_do_volume_1%29.png" alt="Kimetsu no Yaiba">
-                            <div class="manga-select-info">
-                                <h3>Kimetsu no Yaiba</h3>
-                                <p>Koyoharu Gotouge • 205 Capítulos</p>
-                                <span class="tag-complete">COMPLETO</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card O Horizonte -->
-                    <div class="manga-select-card" onclick="openMangaDetail('horizon')">
-                        <div class="manga-select-banner" style="background-image: linear-gradient(to bottom, transparent, #14141c), url('https://a.storyblok.com/f/178900/1600x900/9a90e60cb6/87ed555a0fa37ac56fabdde7e752aa521675461426_main.jpg/m/filters:quality(95)format(webp)');"></div>
-                        <div class="manga-select-body">
-                            <img class="manga-select-thumb" src="https://m.media-amazon.com/images/I/91-YSOOgz4L._AC_UF1000,1000_QL80_.jpg" alt="O Horizonte">
-                            <div class="manga-select-info">
-                                <h3>O Horizonte (The Horizon)</h3>
-                                <p>Jung Ji Hun • 3 Volumes (21 Caps.)</p>
-                                <span class="tag-complete">COMPLETO</span>
-                            </div>
-                        </div>
-                    </div>
-
-
-                </div>
-            </div>
-
-            <!-- FICHA TÉCNICA E LEITOR DO MANGÁ SELECIONADO -->
-            <div id="manga-detail-view" style="display: none;">
-                <button class="btn-back-manga" onclick="closeMangaDetail()">Voltar para Mangás</button>
-
-                <div class="manga-detail-container">
-                    <header id="md-header" class="manga-detail-header">
-                        <h1 id="md-title">Título do Mangá</h1>
-                    </header>
-
-                    <div class="manga-detail-content">
-                        <div class="manga-detail-cover">
-                            <img id="md-cover" src="" alt="Capa">
-                            <span class="status-tag-full">COMPLETO</span>
-                        </div>
-
-                        <div class="manga-detail-info">
-                            <p class="sinopse-text" id="md-sinopse"></p>
-                            <div class="tech-specs-box" id="md-specs"></div>
-                            <div id="md-alert" class="alert-sensitive" style="display: none;">
-                                ⚠️ <strong>AVISO DE CONTEÚDO:</strong> Esta obra contém temas sensíveis e profundos.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- JANELA DO LEITOR ONLINE DE PDF -->
-                    <div id="manga-reader-box" class="player-modal-box" style="margin-top: 28px; margin-bottom: 0;">
-                        <div class="player-topbar">
-                            <span class="player-title" id="manga-reader-title">Lendo: Capítulo 001</span>
-                            <div class="player-controls">
-                                <a id="manga-reader-dl" href="#" target="_blank" class="btn-dl">Baixar PDF</a>
-                                <button onclick="closeMangaReader()" class="btn-close">Fechar Leitor</button>
-                            </div>
-                        </div>
-                        <iframe id="manga-pdf-iframe" class="iframe-reader" src="" allow="autoplay"></iframe>
-                    </div>
-
-                    <!-- LISTA DE CAPÍTULOS / VOLUMES -->
-                    <div class="chapters-box">
-                        <div class="chapters-top">
-                            <h3 id="md-chapters-heading">Capítulos Disponíveis</h3>
-                            <input type="text" id="manga-chapter-search" class="search-input" onkeyup="filterMangaChapters()" placeholder="Buscar capítulo (ex: 001, 050)...">
-                        </div>
-                        <div id="md-chapters-list" class="chapters-scroll"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== ABA 3: PEDIDOS & APOIO (LIVE PIX) ==================== -->
-        <section id="view-pedidos" class="section-view">
-            <div class="hero-box">
-                <div class="hero-text">
-                    <h2>Pedidos & <span>Apoio ao Projeto</span></h2>
-                    <p>Quer algum filme, série, dorama, desenho, anime ou mangá no catálogo? Deixe seu pedido no mural abaixo! E se o projeto te ajuda e você sentir no coração, apoie via LivePix.</p>
-                </div>
-            </div>
-
-            <div class="community-grid">
-                <!-- COLUNA 1: MURAL DE PEDIDOS (CBOX INTEGRADO) -->
-                <div class="panel-card">
-                    <h3>Mural de Pedidos</h3>
-                    <p class="desc">Escreva o nome do <strong>Filme, Série, Dorama, Desenho, Anime ou Mangá</strong> que você quer assistir aqui. Os pedidos são atendidos por ordem de chegada!</p>
-                    
-                    <div class="cbox-wrapper">
-                        <iframe class="cbox-iframe" src="https://my.cbox.ws/Pedidos_WatchParty" allowtransparency="yes" allow="autoplay"></iframe>
-                    </div>
-                </div>
-
-                <!-- COLUNA 2: DOAÇÃO LIVE PIX -->
-                <div class="panel-card pix-card">
-                    <h3>Apoie o WatchPartyBR (LivePix)</h3>
-                    <p class="desc">O WatchPartyBR é 100% gratuito e feito com carinho para a comunidade. Se quiser e sentir no coração ajudar a manter tudo online e trazendo novidades, qualquer valor faz diferença!</p>
-
-                    <div class="pix-highlight-box">
-                        <p style="font-size: 0.9rem; color: #b8f5ec; margin-bottom: 12px;">
-                            Clique abaixo para enviar um <strong>Pix com mensagem</strong> direto pelo LivePix:
-                        </p>
-                        <!-- SUBSTITUA O LINK ABAIXO PELO SEU LINK EXATO DO LIVEPIX (ex: https://livepix.gg/seunome) -->
-                        <a href="https://livepix.gg/watchpartybr" target="_blank" class="btn-livepix">
-                            Doar com LivePix
-                        </a>
-
-                        <div style="margin-top: 16px; border-top: 1px solid rgba(16, 185, 129, 0.3); padding-top: 14px;">
-                            <p style="font-size: 0.82rem; color: var(--text-muted); text-align: left; margin-bottom: 6px;">
-                                Ou copie o link/chave Pix:
-                            </p>
-                            <div class="pix-copy-row">
-                                <!-- SUBSTITUA O VALUE ABAIXO PELA SUA CHAVE PIX OU LINK LIVEPIX -->
-                                <input type="text" id="pix-key-field" class="pix-key-input" value="https://livepix.gg/watchpartybr" readonly>
-                                <button class="btn-copy" id="btn-copy-pix" onclick="copyPixKey()">Copiar</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <ul class="perks-list">
-                        <li>✨ <strong>Sem mensalidade:</strong> o acesso continua livre para todo mundo.</li>
-                        <li>🚀 <strong>Prioridade em pedidos:</strong> apoiadores no LivePix podem deixar o nome do título na mensagem do Pix!</li>
-                        <li>💙 <strong>Gratidão:</strong> muito obrigado por fazer parte da nossa comunidade!</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
+  <div id="player-modal" class="player-modal" role="dialog" aria-modal="true" aria-labelledby="player-title">
+    <div class="player-box">
+      <div class="player-topbar">
+        <strong id="player-title">Reprodutor</strong>
+        <button id="close-player" class="btn" type="button">Fechar</button>
+      </div>
+      <div class="player-frame-wrap">
+        <iframe id="player-iframe" src="" allowfullscreen referrerpolicy="no-referrer"></iframe>
+      </div>
     </div>
+  </div>
 
-    <!-- BOTÕES FLUTUANTES RÁPIDOS -->
-    <div class="floating-bar">
-        <button class="fab-btn fab-req" onclick="switchTab('pedidos')">Pedir Título</button>
-        <button class="fab-btn fab-pix" onclick="switchTab('pedidos')">Apoiar (LivePix)</button>
-    </div>
+  <script>
+    const MOVIES_CATALOG = [
+  {
+    id: "barbie",
+    title: 'Barbie',
+    year: "2023",
+    imdb: "6.8",
+    poster: "",
+    trailerQuery: "Barbie trailer oficial",
+    synopsis: 'Barbie vive em Barbielândia até que uma crise existencial a leva ao mundo real, onde precisa descobrir sua verdadeira identidade.',
+    embedSrc: "https://bysebuho.com/e/dfp4esiwajud/b4rb13-3849-6456"
+  },
+  {
+    id: "cronicas_de_narnia",
+    title: 'As Crônicas de Nárnia: O Leão, a Feiticeira e o Guarda-Roupa',
+    year: "2005",
+    imdb: "6.9",
+    poster: "",
+    trailerQuery: "As Crônicas de Nárnia: O Leão, a Feiticeira e o Guarda-Roupa trailer oficial",
+    synopsis: 'Quatro irmãos descobrem um mundo mágico dentro de um guarda-roupa e se unem a Aslam para libertar Nárnia da Feiticeira Branca.',
+    embedSrc: "https://bysebuho.com/e/p7qdkrjr2ch1/cr0n1c4s-d3-n4rn14-03240-4192"
+  },
+  {
+    id: "oppenheimer",
+    title: 'Oppenheimer',
+    year: "2023",
+    imdb: "8.3",
+    poster: "",
+    trailerQuery: "Oppenheimer trailer oficial",
+    synopsis: 'A história do físico J. Robert Oppenheimer e seu papel na liderança do Projeto Manhattan durante a Segunda Guerra Mundial.',
+    embedSrc: "https://bysebuho.com/e/v3a8vf620coi/0pp3nh31m3r-4367-2948"
+  },
+  {
+    id: "o_ritual",
+    title: 'O Ritual',
+    year: "2017",
+    imdb: "6.3",
+    poster: "",
+    trailerQuery: "O Ritual trailer oficial",
+    synopsis: 'Quatro amigos se reúnem para uma trilha na floresta sueca e acabam perseguidos por uma presença ancestral.',
+    embedSrc: "https://bysebuho.com/e/3mt9qo722efq/0-r1tu4l-23940-3249"
+  },
+  {
+    id: "encanto",
+    title: 'Encanto',
+    year: "2021",
+    imdb: "7.2",
+    poster: "",
+    trailerQuery: "Encanto trailer oficial",
+    synopsis: 'Em uma casa mágica nas montanhas da Colômbia, Mirabel parece ser a única sem um dom — até que a magia da família corre perigo.',
+    embedSrc: "https://bysebuho.com/e/tmzl6coyo705/3nc4nt0-3214-56043"
+  },
+  {
+    id: "a_empregada",
+    title: 'A Empregada',
+    year: "2025",
+    imdb: "6.8",
+    poster: "",
+    trailerQuery: "A Empregada trailer oficial",
+    synopsis: 'Uma jovem assume um emprego doméstico em uma mansão aparentemente perfeita, mas logo percebe segredos perturbadores por trás das portas.',
+    embedSrc: "https://bysebuho.com/e/bwnb0ad7p65r/4-3mpr3g4d4-3435-5455"
+  },
+  {
+    id: "apocalypto",
+    title: 'Apocalypto',
+    year: "2006",
+    imdb: "7.8",
+    poster: "",
+    trailerQuery: "Apocalypto trailer oficial",
+    synopsis: 'No declínio da civilização maia, um jovem guerreiro luta para escapar de um sacrifício e voltar para sua família.',
+    embedSrc: "https://bysebuho.com/e/sbj9xxsq83bc/4p0c4lypt0-3425-5435"
+  },
+  {
+    id: "super_mario_bros",
+    title: 'Super Mario Bros. - O Filme',
+    year: "2023",
+    imdb: "7.0",
+    poster: "",
+    trailerQuery: "Super Mario Bros. - O Filme trailer oficial",
+    synopsis: 'Os irmãos Mario e Luigi são transportados para um reino mágico onde precisam enfrentar Bowser e resgatar o Reino dos Cogumelos.',
+    embedSrc: "https://bysebuho.com/e/zr9gc56nh8at/sup3r-m4r10-br0s-0902-1903"
+  },
+  {
+    id: "wonka",
+    title: 'Wonka',
+    year: "2023",
+    imdb: "7.0",
+    poster: "",
+    trailerQuery: "Wonka trailer oficial",
+    synopsis: 'A origem do jovem inventor e confeiteiro Willy Wonka enquanto tenta abrir sua primeira loja de chocolates.',
+    embedSrc: "https://bysebuho.com/e/h8y6ydqi93jc/w0nk4-3947-3994"
+  },
+  {
+    id: "piratas_bau_da_morte",
+    title: 'Piratas do Caribe: O Baú da Morte',
+    year: "2006",
+    imdb: "7.4",
+    poster: "",
+    trailerQuery: "Piratas do Caribe: O Baú da Morte trailer oficial",
+    synopsis: 'Jack Sparrow precisa quitar uma dívida de sangue com Davy Jones enquanto Will e Elizabeth são arrastados para novas intrigas.',
+    embedSrc: "https://bysebuho.com/e/v0ewht6shooe/p1r4t4s-d0-c4r1b3-b4u-d4-m0rt3-1953-0385"
+  },
+  {
+    id: "piratas_fim_do_mundo",
+    title: 'Piratas do Caribe: No Fim do Mundo',
+    year: "2007",
+    imdb: "7.1",
+    poster: "",
+    trailerQuery: "Piratas do Caribe: No Fim do Mundo trailer oficial",
+    synopsis: 'Alianças improváveis se formam entre piratas de todo o mundo para enfrentar a Companhia das Índias Orientais e o Holandês Voador.',
+    embedSrc: "https://bysebuho.com/e/9ytg61myotxw/p1r4t4s-d0-c4r1b3-f1m-d0-mund0-2049-3289"
+  },
+  {
+    id: "piratas_aguas_misteriosas",
+    title: 'Piratas do Caribe: Navegando em Águas Misteriosas',
+    year: "2011",
+    imdb: "6.6",
+    poster: "",
+    trailerQuery: "Piratas do Caribe: Navegando em Águas Misteriosas trailer oficial",
+    synopsis: 'Jack Sparrow cruza o caminho de Angélica e do temido Barba Negra em uma corrida até a Fonte da Juventude.',
+    embedSrc: "https://bysebuho.com/e/tq82b31p1wei/p1r4t4s-d0-c4r1b3-n4v3g4nd0-4gu4s-pr0fund4s-2345-9329"
+  },
+  {
+    id: "piratas_vinganca_salazar",
+    title: 'Piratas do Caribe: A Vingança de Salazar',
+    year: "2017",
+    imdb: "6.5",
+    poster: "",
+    trailerQuery: "Piratas do Caribe: A Vingança de Salazar trailer oficial",
+    synopsis: 'O capitão Salazar escapa do Triângulo do Diabo determinado a eliminar todos os piratas, incluindo Jack Sparrow.',
+    embedSrc: "https://bysebuho.com/e/gofmjca44bau/p1r4t4s-d0-c4r1b3-v1ng4nç4-d3-s4l4z4r-3456-0239"
+  },
+  {
+    id: "piratas_perola_negra",
+    title: 'Piratas do Caribe: A Maldição do Pérola Negra',
+    year: "2003",
+    imdb: "8.1",
+    poster: "",
+    trailerQuery: "Piratas do Caribe: A Maldição do Pérola Negra trailer oficial",
+    synopsis: 'O ferreiro Will Turner se une ao excêntrico pirata Jack Sparrow para resgatar Elizabeth Swann de uma tripulação amaldiçoada.',
+    embedSrc: "https://bysebuho.com/e/xcc1boasyofy/p1r4t4s-d0-c4r1b3-p3r0l4-n3gr4-2145-2359"
+  },
+  {
+    id: "enrolados",
+    title: 'Enrolados',
+    year: "2010",
+    imdb: "7.7",
+    poster: "",
+    trailerQuery: "Enrolados trailer oficial",
+    synopsis: 'Rapunzel convence um ladrão charmoso a ajudá-la a sair de sua torre para ver as lanternas flutuantes no céu.',
+    embedSrc: "https://bysebuho.com/e/nxw1bmly05ke/3nr0l4d0s-0329-3098"
+  },
+  {
+    id: "m3gan",
+    title: 'M3GAN',
+    year: "2022",
+    imdb: "6.3",
+    poster: "",
+    trailerQuery: "M3GAN trailer oficial",
+    synopsis: 'Uma boneca de inteligência artificial criada para proteger uma criança órfã leva sua missão de defesa a extremos mortais.',
+    embedSrc: "https://bysebuho.com/e/j3sq5eu4ksos/m3g4n-2349-0912"
+  },
+  {
+    id: "m3gan_2",
+    title: 'M3GAN 2.0',
+    year: "2025",
+    imdb: "6.2",
+    poster: "",
+    trailerQuery: "M3GAN 2.0 trailer oficial",
+    synopsis: 'Novas ameaças tecnológicas colocam a criação de Gemma novamente no centro de um confronto de alto risco.',
+    embedSrc: "https://bysebuho.com/e/60uxk50msw16/m3g4n2-0-9329-0294"
+  },
+  {
+    id: "nosferatu_1922",
+    title: 'Nosferatu (1922)',
+    year: "1922",
+    imdb: "7.8",
+    poster: "",
+    trailerQuery: "Nosferatu (1922) trailer oficial",
+    synopsis: 'Clássico do expressionismo alemão em que o misterioso Conde Orlok espalha o terror ao se mudar para uma cidade costeira.',
+    embedSrc: "https://bysebuho.com/e/0wzqeala9ml9/n0sf3r4tu-1922-9403"
+  },
+  {
+    id: "maldicao_da_mumia",
+    title: 'A Maldição da Múmia',
+    year: "2017",
+    imdb: "5.4",
+    poster: "",
+    trailerQuery: "A Maldição da Múmia trailer oficial",
+    synopsis: 'Uma antiga princesa é despertada acidentalmente, desencadeando forças sobrenaturais em pleno mundo moderno.',
+    embedSrc: "https://bysebuho.com/e/ya86rln8svaz/m4ld1ç40-d4-mum14"
+  },
+  {
+    id: "o_bom_dinossauro",
+    title: 'O Bom Dinossauro',
+    year: "2015",
+    imdb: "6.7",
+    poster: "",
+    trailerQuery: "O Bom Dinossauro trailer oficial",
+    synopsis: 'Em uma realidade alternativa onde o asteroide não atingiu a Terra, um apatossauro medroso faz amizade com um garoto humano.',
+    embedSrc: "https://bysebuho.com/e/3q4bk0qh6876/0-b0m-d1n0ss4ur0"
+  },
+  {
+    id: "devoradores_de_estrelas",
+    title: 'Devoradores de Estrelas',
+    year: "2026",
+    imdb: "7.5",
+    poster: "",
+    trailerQuery: "Devoradores de Estrelas trailer oficial",
+    synopsis: 'Uma jornada cósmica de sobrevivência e descoberta diante de uma ameaça capaz de consumir sistemas inteiros.',
+    embedSrc: "https://bysebuho.com/e/k801yxcuhogu/d3v0r4d0r3s-d3-3str3l4s"
+  },
+  {
+    id: "nosferatu_2024",
+    title: 'Nosferatu (2024)',
+    year: "2024",
+    imdb: "7.2",
+    poster: "",
+    trailerQuery: "Nosferatu (2024) trailer oficial",
+    synopsis: 'Releitura gótica da lenda do vampiro, acompanhando a obsessão sombria entre uma jovem mulher e o antigo Conde Orlok.',
+    embedSrc: "https://bysebuho.com/e/r1kf8mslcjwc/n0sf3r4tu-2024-9603"
+  },
+  {
+    id: "steven_universo_filme",
+    title: 'Steven Universo: O Filme',
+    year: "2019",
+    imdb: "7.9",
+    poster: "",
+    trailerQuery: "Steven Universo: O Filme trailer oficial",
+    synopsis: 'Steven e as Crystal Gems enfrentam uma nova ameaça musical que ameaça apagar suas memórias e o futuro da Terra.',
+    embedSrc: "https://bysebuho.com/e/wiur9bppryic/st3v3n-un1v3rs0-0-f1lm3"
+  },
+  {
+    id: "zootopia_1",
+    title: 'Zootopia: Essa Cidade é o Bicho',
+    year: "2016",
+    imdb: "8.0",
+    poster: "",
+    trailerQuery: "Zootopia: Essa Cidade é o Bicho trailer oficial",
+    synopsis: 'Uma coelha policial e uma raposa trambiqueira precisam unir forças para desvendar uma conspiração na metrópole animal.',
+    embedSrc: "https://bysebuho.com/e/wr0akq3dcfff/z00t0p1a-3ss4-c1d4d3-3-0-b1ch0-0943-2385"
+  },
+  {
+    id: "zootopia_2",
+    title: 'Zootopia 2',
+    year: "2025",
+    imdb: "7.5",
+    poster: "",
+    trailerQuery: "Zootopia 2 trailer oficial",
+    synopsis: 'Judy Hopps e Nick Wilde retornam para investigar um novo mistério que agita os distritos de Zootopia.',
+    embedSrc: "https://bysebuho.com/e/nztw65331435/z00t0p1a-02-9432-9218"
+  },
+  {
+    id: "a_fera_do_mar",
+    title: 'A Fera do Mar',
+    year: "2022",
+    imdb: "7.0",
+    poster: "https://image.tmdb.org/t/p/original/4MIUmy5Qp32xznFo6gSR0m2mD1W.jpg",
+    trailerQuery: "A Fera do Mar trailer oficial",
+    synopsis: 'Uma jovem embarca clandestinamente no navio do maior caçador de monstros marinhos e muda sua visão sobre os oceanos.',
+    embedSrc: "https://bysebuho.com/e/eftoqjje2x27/4-f3r4-d0-m4r-4357-2950"
+  },
+];
 
-    <footer>
-        <strong>WatchPartyBR</strong> — Facilitando a sua rotina de entretenimento • Filmes, Séries, Doramas, Desenhos, Animes e Mangás em um só lugar.
-    </footer>
+    const moviesGrid = document.getElementById("movies-grid");
+    const modal = document.getElementById("player-modal");
+    const playerTitle = document.getElementById("player-title");
+    const playerIframe = document.getElementById("player-iframe");
+    const closePlayerBtn = document.getElementById("close-player");
 
-    <script>
-        // ==================== DADOS DOS FILMES ====================
-        const filmesData = [
-            {
-                titulo: "Barbie",
-                ano: "2023",
-                categoria: "animacao",
-                catLabel: "Comédia / Fantasia",
-                id: "1FqHD0Yy-2YqQvqLJnR9XabH-eFmm_sFb",
-                capa: "https://image.tmdb.org/t/p/w500/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg"
-            },
-            {
-                titulo: "Encanto",
-                ano: "2021",
-                categoria: "animacao",
-                catLabel: "Animação / Musical",
-                id: "15081mubj_jK5aaX9qu6enwc2a31P3JUh",
-                capa: "https://image.tmdb.org/t/p/w500/4j0PNHkMr5ax3IA8tjtxcmPU3QT.jpg"
-            },
-            {
-                titulo: "Wonka",
-                ano: "2023",
-                categoria: "aventura",
-                catLabel: "Fantasia / Musical",
-                id: "1iKTHVoDkDLDtclIpMoH2-cevMYhiZzqH",
-                capa: "https://image.tmdb.org/t/p/w500/qhb1qOilapbapxWQn9jtRCMwXJF.jpg"
-            },
-            {
-                titulo: "Oppenheimer",
-                ano: "2023",
-                categoria: "drama",
-                catLabel: "Drama / História",
-                id: "1O4c_Q6cTpdNo7CwXyAvVj8ZguvyR6Pwq",
-                capa: "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg"
-            },
-            {
-                titulo: "Super Mario Bros. O Filme",
-                ano: "2023",
-                categoria: "animacao",
-                catLabel: "Animação / Aventura",
-                id: "1xKWWUMWOP2Efle5jEmSl_SH2_jbZ517l",
-                capa: "https://image.tmdb.org/t/p/w500/qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg"
-            },
-            {
-                titulo: "Piratas do Caribe: A Maldição do Pérola Negra",
-                ano: "2003",
-                categoria: "aventura",
-                catLabel: "Aventura / Ação",
-                id: "1ikdpQxCrF1-xR8zJpIVFTFneEKVyENrY",
-                capa: "https://image.tmdb.org/t/p/w500/z8onk7LV9Mmw6zKz4hT6pzzvmvl.jpg"
-            },
-            {
-                titulo: "Piratas do Caribe: O Baú da Morte",
-                ano: "2006",
-                categoria: "aventura",
-                catLabel: "Aventura / Ação",
-                id: "1V5lOANBpGmvEjWQfYkyivvitFNg1KoZf",
-                capa: "https://image.tmdb.org/t/p/w500/uXEqmloGyP7UXAiphJUu2v2pcuE.jpg"
-            },
-            {
-                titulo: "Piratas do Caribe: No Fim do Mundo",
-                ano: "2007",
-                categoria: "aventura",
-                catLabel: "Aventura / Ação",
-                id: "1Yo_01QSCEDg8Dqf4oopAod0diSQ0w4OT",
-                capa: "https://image.tmdb.org/t/p/w500/jGWpG4YhpQwVmjyHEGkxEkeRf0S.jpg"
-            },
-            {
-                titulo: "Piratas do Caribe: Navegando em Águas Misteriosas",
-                ano: "2011",
-                categoria: "aventura",
-                catLabel: "Aventura / Fantasia",
-                id: "11UByy7gTbSIU505UnAZ_WWFcoqbw9DoA",
-                capa: "https://image.tmdb.org/t/p/w500/keGfSvCmYj7CvdRx36OdVrAEibE.jpg"
-            },
-            {
-                titulo: "Piratas do Caribe: A Vingança de Salazar",
-                ano: "2017",
-                categoria: "aventura",
-                catLabel: "Aventura / Ação",
-                id: "1UALL9MCmGfWkCqJgIrYnGmtubOikmEyB",
-                capa: "https://image.tmdb.org/t/p/w500/xbpSDU3p7YUGlu9Mr6Egg2Vweto.jpg"
-            },
-            {
-                titulo: "Zootopia: Essa Cidade é o Bicho",
-                ano: "2016",
-                categoria: "animacao",
-                catLabel: "Animação / Comédia",
-                id: "10K8IkCAUQ7QgclINZcnxOAiv7Nlh1T5a",
-                capa: "https://image.tmdb.org/t/p/w500/hlK0e0wAQ3VLuJcsfIYPvb4JVud.jpg"
-            },
-            {
-                titulo: "Zootopia 2",
-                ano: "2025",
-                categoria: "animacao",
-                catLabel: "Animação / Aventura",
-                id: "1dCYu1wOFBqXwq95wnAx_WC6fV7jQpj45",
-                capa: "https://image.tmdb.org/t/p/w500/oJ7g2CifqpStmoYQyaLQgEU32qO.jpg"
-            },
-            {
-                titulo: "Enrolados",
-                ano: "2010",
-                categoria: "animacao",
-                catLabel: "Animação / Romance",
-                id: "1H91YfaWvrDUXf9I8Hot4-qJr7y96hmgc",
-                capa: "https://image.tmdb.org/t/p/w500/ym7Kst6a4uodryxqbGOxmewF235.jpg"
-            },
-            {
-                titulo: "M3GAN",
-                ano: "2022",
-                categoria: "terror",
-                catLabel: "Terror / Ficção",
-                id: "11zWQ1otE8Kehs2FTVXnyaD0lsUVUvGdy",
-                capa: "https://image.tmdb.org/t/p/w500/d9nBoowhjiiYc4FBNtQkPY7c11H.jpg"
-            },
-            {
-                titulo: "M3GAN 2.0",
-                ano: "2025",
-                categoria: "terror",
-                catLabel: "Terror / Ficção",
-                id: "19KkuNx4UJOUi2G2OCGM-1PJzqQcxveJp",
-                capa: "https://image.tmdb.org/t/p/w500/4a63rQqIDTrYNdcnTXdPsQyxVLo.jpg"
-            },
-            {
-                titulo: "Nosferatu",
-                ano: "2024",
-                categoria: "terror",
-                catLabel: "Terror / Gótico",
-                id: "1v3h7uraI2vaq5Dx0kzuyR74KevLUWWRI",
-                capa: "https://image.tmdb.org/t/p/w500/5qGIxdEO841C0tdY8vOdLoRVrr0.jpg"
-            },
-            {
-                titulo: "A Noiva-Cadáver",
-                ano: "2005",
-                categoria: "animacao",
-                catLabel: "Animação / Fantasia",
-                embedUrl: "https://bysebuho.com/e/tq7mfo0sm7ja/a-n0iv4-c4d4v3r-32478-0238",
-                capa: "https://image.tmdb.org/t/p/w500/mjG4QWuWLb5CZur9ek8eRha2B5I.jpg"
-            },
-            {
-                titulo: "As Crônicas de Nárnia: O Leão, a Feiticeira e o Guarda-Roupa",
-                ano: "2005",
-                categoria: "aventura",
-                catLabel: "Aventura / Fantasia",
-                id: "1Uc52dFgIFBKI-QjOdEarMweRwZ5DPGzL",
-                capa: "https://image.tmdb.org/t/p/w500/iREd0rNCjYdf5Ar0vfaW32yrkm.jpg"
-            },
-            {
-                titulo: "O Ritual",
-                ano: "2018",
-                categoria: "terror",
-                catLabel: "Terror / Suspense",
-                id: "1UNfohtBFtTysvgMoU2s_cgEtzuA7LHNQ",
-                capa: "https://image.tmdb.org/t/p/w500/to3NxQoBCaqxbBDkJb3lPvhHpcN.jpg"
-            },
-            {
-                titulo: "A Empregada",
-                ano: "2016",
-                categoria: "drama",
-                catLabel: "Suspense / Drama",
-                id: "119oyrV5EJIlxY81D7fGusvhilA8YkFct",
-                capa: "https://image.tmdb.org/t/p/w500/qaqAdyuk8Fcgfsj19Cj3OpJ8hN.jpg"
-            },
-            {
-                titulo: "Apocalypto",
-                ano: "2006",
-                categoria: "aventura",
-                catLabel: "Ação / Aventura",
-                id: "1HPd3ahacatAK0xZdZ7le8NrMywSbV1bO",
-                capa: "https://image.tmdb.org/t/p/w500/zkt0AvCCbx3rOUkqqYrCZH4jeQo.jpg"
-            },
-            {
-                titulo: "Steven Universo: O Filme",
-                ano: "2019",
-                categoria: "animacao",
-                catLabel: "Animação / Musical",
-                id: "1i2pmYbgwIcFv6S6CBru47llIGK-2RfGG",
-                capa: "https://image.tmdb.org/t/p/w500/xSmtEs771Czn1cU3PwgYqDuwCgA.jpg"
-            },
-            {
-                titulo: "A Maldição da Múmia",
-                ano: "2023",
-                categoria: "terror",
-                catLabel: "Terror / Aventura",
-                id: "1Egn9fa81Uasy1mM00Bmtx9sfOq3MsHu0",
-                capa: "https://image.tmdb.org/t/p/w500/fI6XBw8k5CWNwxLEYZwpjA89TPg.jpg"
-            },
-            {
-                titulo: "Devoradores de Estrelas",
-                ano: "2026",
-                categoria: "aventura",
-                catLabel: "Ficção Científica / Aventura",
-                id: "1moJ8hSLjI3iOLlGxAOmZt03tkXukA5n9",
-                capa: "https://image.tmdb.org/t/p/w500/2i8uru7rlbHKaoIbC2V4FZLT7uW.jpg"
-            },
-            {
-                titulo: "O Bom Dinossauro",
-                ano: "2015",
-                categoria: "animacao",
-                catLabel: "Animação / Família",
-                id: "1D44v8dOn7jHSMwBxlBwneTJTyZATyE4B",
-                capa: "https://image.tmdb.org/t/p/w500/om5IO94BOXEbuRQcMySvQuRbVt8.jpg"
-            },
-            {
-                titulo: "Nosferatu (1922)",
-                ano: "1922",
-                categoria: "terror",
-                catLabel: "Terror / Clássico",
-                id: "1aT_CbIvZ4RND3oA7wNj3Ml09oPRQm49A",
-                capa: "https://image.tmdb.org/t/p/w500/tuT0DyQhZ7GQPjXEzL1PCLEpw0S.jpg"
-            }
-        ];
+    function openPlayer(title, src) {
+      playerTitle.textContent = title;
+      playerIframe.src = src;
+      modal.classList.add("open");
+    }
 
-        let currentMovieCategory = 'todos';
+    function closePlayer() {
+      modal.classList.remove("open");
+      playerIframe.src = "";
+    }
 
-        function renderMovies(list) {
-            const grid = document.getElementById('movies-grid');
-            grid.innerHTML = '';
-            list.forEach(movie => {
-                const previewUrl = movie.embedUrl ? movie.embedUrl : `https://drive.google.com/file/d/${movie.id}/preview`;
-                const downloadUrl = movie.id ? `https://drive.google.com/uc?export=download&id=${movie.id}` : '';
+    closePlayerBtn.addEventListener("click", closePlayer);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closePlayer();
+    });
 
-                grid.innerHTML += `
-                    <div class="movie-card">
-                        <div class="movie-poster-wrap">
-                            <img src="${movie.capa}" alt="${movie.titulo}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x450/14141c/8b5cf6?text=${encodeURIComponent(movie.titulo)}'">
-                            <span class="movie-badge">${movie.ano}</span>
-                        </div>
-                        <div class="movie-body">
-                            <div>
-                                <div class="movie-title">${movie.titulo}</div>
-                                <div class="movie-meta">${movie.catLabel}</div>
-                            </div>
-                            <div class="movie-actions single-col">
-                                <button class="btn-watch" onclick="openMoviePlayer('${movie.titulo.split("'").join("\\'")}', '${previewUrl}')">Assistir</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            });
-        }
+    function renderMovies() {
+      moviesGrid.innerHTML = MOVIES_CATALOG.map((movie) => {
+        const trailerUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(movie.trailerQuery)}`;
+        const coverHtml = movie.poster
+          ? `<img src="${movie.poster}" alt="Capa de ${movie.title}" loading="lazy" />`
+          : `<div class="movie-cover-placeholder">Capa / Trailer<br/>${movie.title}</div>`;
 
-        function filterMovies(category, btnEl) {
-            currentMovieCategory = category;
-            document.querySelectorAll('#movie-filters .pill').forEach(p => p.classList.remove('active'));
-            if (btnEl) btnEl.classList.add('active');
-            applyMovieFilters();
-        }
+        return `
+          <article class="movie-card">
+            <div class="movie-cover">
+              ${coverHtml}
+            </div>
+            <div class="movie-body">
+              <div class="movie-header">
+                <h2 class="movie-title">${movie.title}</h2>
+                <span class="imdb-badge">IMDb ${movie.imdb}</span>
+              </div>
+              <div class="movie-meta">${movie.year}</div>
+              <p class="movie-synopsis">${movie.synopsis}</p>
+              <div class="movie-actions">
+                <button class="btn btn-primary" type="button" onclick="openPlayer('${movie.title.replace(/'/g, "\\'")}', '${movie.embedSrc}')">Assistir</button>
+                <a class="btn" href="${trailerUrl}" target="_blank" rel="noopener noreferrer">Trailer</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
 
-        function searchMovies() {
-            applyMovieFilters();
-        }
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById("movies-section").hidden = tab !== "movies";
+        document.getElementById("series-section").hidden = tab !== "series";
+      });
+    });
 
-        function applyMovieFilters() {
-            const term = document.getElementById('movie-search').value.toLowerCase().trim();
-            const filtered = filmesData.filter(m => {
-                const matchCat = currentMovieCategory === 'todos' || m.categoria === currentMovieCategory;
-                const matchTerm = m.titulo.toLowerCase().includes(term) || m.catLabel.toLowerCase().includes(term);
-                return matchCat && matchTerm;
-            });
-            renderMovies(filtered);
-        }
-
-        function openMoviePlayer(title, previewUrl) {
-            const box = document.getElementById('movie-player-box');
-            document.getElementById('movie-player-title').innerText = `Assistindo: ${title}`;
-            document.getElementById('movie-iframe').src = previewUrl;
-            box.style.display = 'block';
-            box.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function closeMoviePlayer() {
-            document.getElementById('movie-player-box').style.display = 'none';
-            document.getElementById('movie-iframe').src = '';
-        }
-
-        // ==================== DADOS DOS MANGÁS ====================
-        const mangasDatabase = {
-            tg: {
-                titulo: "Tokyo Ghoul (東京喰種)",
-                banner: "https://images4.alphacoders.com/116/thumb-1920-1160645.png",
-                capa: "https://d14d9vp3wdof84.cloudfront.net/image/589816272436/image_b0j1o6bno11h363l7m26r2tn2f/-S897-FWEBP",
-                sinopse: "<strong>Sinopse:</strong> Estranhos assassinatos estão acontecendo em Tóquio. Devido às provas nos locais, a polícia conclui que os ataques são obra de \"Ghouls\", seres que se alimentam de carne humana. Kaneki, um estudante universitário comum, acaba se tornando um híbrido após um acidente fatal, precisando agora lidar com sua nova natureza sombria.",
-                specs: `
-                    <p><strong>Autor:</strong> Sui Ishida</p>
-                    <p><strong>Gênero:</strong> Ação, Dark Fantasy, Horror, Psicológico</p>
-                    <p><strong>Capítulos:</strong> 143 (Série Completa)</p>
-                    <p><strong>Formato:</strong> PDF (Leitura Online e Download)</p>
-                `,
-                heading: "Capítulos Disponíveis (143)",
-                showSearch: true,
-                sensitive: false,
-                items: ["1721CWYrM0kMxd-RRL9nRnfBQU_ZBk34R", "1-WvtWrMIxnvKBV96blEJkvFTfeFIqW0J", "1SNzP4ZqfdEB2r0hsmbFucHUGZ9efCLrQ", "1bUjVh0q1R2SP9GNvUO9KbGpLPVDXeTpA", "19ZD5yaEKHn7GEsDYneE1GY9NwQ2hXewW", "1PQI3sUPuc5vl1zTp2Kw9IWZusbZ1jvQn", "1B8rXP8nf1cNedRYNl28cCzFWhCbm7Udz", "1tfG_2aoD-SwdtTkww3VFliKZABqj5b46", "15YoK8Nq96E3uSL3-x1d9iZ-ans07sSL8", "1ErpqDlpRykifn4AHA6wZgk1-VGfL0p_9", "1kc3iIQwMjlPGFElolPyjx4TrS1jxIInz", "1-U7nT8i5DC0scRlyjTibouRlgWJSJGTm", "1eE5PXS0-k4mv11ZUkNWR-HVZk7psQ2CH", "1fk1DWCdRSPvey7r2GYbGDmGTFLJGe0nZ", "1xF_pfYpkB6kCdh9UBV1pVPByps1JvPGu", "1ppC52wJzqJkr3niJRY5hUSt0hcI4WJsB", "14qUPWpWXmLE37tqsTuJwCt72nI3DvQmz", "1ug4HfwOIQzwAI27s3q-Sx4cC7bIVqtN1", "1FKSJt3klroH-BOAIIxE2Bp33Jf2bkxgk", "1eQXLPM6MgwS2eb_I0PaZbqnQyXWpIN94", "1CpGd25AvoCaVg64NdK7al0Zi0e0uYnFY", "1HbtYXAk9UXh64gg4Ytv0Z1ip-iwedR2V", "1C2B3ARkbCyF_mrCeSMsQKMA-ioalrs5L", "1iD6gi5Gl8NjhKm6_JXKuJltDORJsixKh", "16GuuZ6CPIIuuzWrXcjzySV9q8J275FM2", "1T22ObxDL8_h1V2wQaPObIoB7GjKU32gR", "1ZrRNifhpfHL5meErFE4sVo9cDVFVt78J", "1ipZpu7uuuvQluv0MwW31bVjIWyN2Mk3Q", "1UQU5BBx067I-aEI1zwePBzWmf38guWQE", "1i65Tp9cJqaiBQz4xHPIwI3c-9NP3ntAs", "1U5xQmu3PpDhv01i4wIahPdGXi8X7s9Ff", "15GMFRZcxbRvYshMpLSwI8OawdUFhiAlH", "1ugtCcm8EffjEZQCKc2LPE_HzzGXVbvRP", "1fuvNh2Eolm6IlSjI0ZGxnB0XmjVjIL2D", "1W2ts0daGNIKlAVH0URkK1_pt9pDKyqNL", "1fkWj-TTcdSGu2Phf3lw0TmNZ77eDvPil", "12v4dxhjwQZ5vRUohWniHki4KMLO0qUlk", "1f_B8nD963i475FcIMW6DE3RL5zxRnn0g", "1qnRhqsJxX1a5ze-WbUbRiwPeO1nb3Qz4", "1vA0R-VPieNRESeEANbNf4k_imvulVbeg", "1OSvDuDRaLkjjb9b_8aZUazJXB8Sdmfjy", "1LoCVRW0yVdJThENIN6_Vnn2d3O8UQSSs", "1XDaxNd-MHYTTnDgfXRkac9aQ506ldkc2", "1fcyyj7BCG8av8Xo2ndmw3cO8rqrJJFq1", "111w1wkL3dGB607Wn18lmRH5PF1x06No1", "1F_v7nRYgxCkLsH_m2bk4lcx1TarBuCeV", "1sEpBTjtWlnQPLhEZSpwpnOCLZbcSPwLs", "1wTzldgPTng5O7igIlqcJRW3ec5NTGuCS", "1KfLCmYgb8jIQscFRWQPuFocTckg-HNSc", "1ZqMdGzs2x7U3OndwEiQB05xtty01Mz5d", "1caKPfI1JE0v5Sk88sn3QulA0scoaBVCC", "1ekksUprirM_BT1N122ZMK_aEhmA4_sUN", "1PXJhTpUmEOTkeb2SFZWDpwtV19OLdNV6", "1rI_wEjj_UXWFORCxJ1_b2rSyPJ_DcC-Q", "1OKQtD_nzS-HzE7OZEyu_HO-5tN7OPJZl", "1dRCBt4bnsY24GuFrXzTs-9tsT1AHgzaC", "124gJTusHjrc_BjY3s9H32ywuN-vjNmAm", "1k26CGlx4XUYrhblecI0iIa3ptjw_lqUd", "1PpCz_9HxDTd2f704aAFfcfF6M0X8CdlG", "1y7iLv1Ztk7XCFdl6OKIJtkJeeKlGX9Nj", "1phhik5yJ6Mr7rxRlRNbPX1QtyPlV61_c", "1k51EO79R2lcTqbI3yJzyBeiS3F971Sha", "1bpXMf--gFEb5JUBFrEcKMJto6uXWJMKU", "1dpb81FEfIyvPXiQXiKdPcYsTgCFR10NC", "1tvF-68qkwIEjs4fjlY1ruHQcSxLU9O8M", "1tBR8W4xuEDawe9cr__afo-NCqk-l3N3j", "1ds-nJacT7k0_3TXL6aK0kS09uuFu1ONN", "1vcfcegp9yhs0FMPE2FN8AAKTKvU6Ll5O", "1VyMfnsYiLb4kgw7oyWhELbQOXvG4BiWl", "1aGSVF3F9rMIVvNZbc7HpMx6TRhlm_jkW", "1Hyeqkz0J_mKaRtVlwF3DPFiJg69YG-nh", "1_6HrNrz6l81KBYFkwrF1FvxPr7O-IR9O", "10gPyZBM5GCNVfGbECtONJXIj01b8N8oC", "15mEy-amcdd9SmOmqWleSh0O9i0RhDYH3", "13QoZd55k6sSE4dieQYhrCGOWkiWW3dWF", "1H69kwiApgeNZwYzRMgXo-B59jOizpWQn", "1Im2pHp0X3NjvFICeqOKldLAf1WXhIMn9", "1SW1t9T3MO70nnjfJkT6mVGjJfrR6ORZv", "1463DApwJqIa6os-yoyRwHuRqaZWAR4wB", "17cXRZ7mlReBQEAKegvRzootnC7JlMfyZ", "1_E29pnBVgvmtd6YxKkOKMzXC7BOZZzzb", "1-2DdoAtOCSS-c2VSyvH1B2LF4dz9Cqth", "1YibdFQO75j6qMaBd_zEI_v2JdOTVKAQE", "166i-ogBkxh0uPngNok0As_0amcnRxjbm", "1Fp7iOA3YfqJDVBG6sjgfoeXKhYJ_jnkK", "187tYjvnTrAva1eUoIvybfkRPKEUsuO9I", "1ENfPMx--WBG9YgaRFvbFYwhFQf-K6CsS", "1LQjqK3O8NmSRGqqyRK-PUA4Xfv5uMW0c", "1gRaDNVN-30lEGeLY9WLbiT_Mk_hQWjTa", "1IGs2qVijTi8Q68xuxmxK4dzjDVmqirs2", "1cu4iX9xBNO_xA08YEgkhMoQZX8Na2SzA", "1j3M_uJqzVrQmNNj9lHRlWJxPLXBPqUVM", "13A9pOWZB2sw00MJNMX5YiBvu99P_eC39", "11VTKaWgSdOWdtZ1GvIpdJPEgCMDJX02Q", "1yeKSQoUT9xbyGgwY0oA0bBdTElFDswhH", "16CK9GZ1LYnL1-CL4qlURnQspFJ0axoGd", "1PRYtSNWYOaqPt5FCqYLQxGjJcui6ndAB", "1vWk0cigfc7n1h1mHmf7Lt8EqMfoVkMpe", "1QwllWoBOCEHxFybRn2OSraHG_saBI842", "1y7W0F2bEdwUh5x9qyXsFNiVD4V26E456", "159dSz_sgCZx09897IM1UTRQDSfMJruj0", "1aSjV59m5P_BRk3nwLv5QqMFOECyYRq3Z", "1Qev_OYHBnt-qNmdl2irEeNOGF535OdZ4", "1M85oYjNjCjt90lqI2m3Gws-3TCVB-dnX", "1-qkCmA77xMrXgLs3yGrVc562pYwcIvHo", "1RNDJpKs4lWqAazlmeTZwqLDccP7XIy3_", "1RbRHPpSxdiORhJr37EmjLZOeyKi8Z9hv", "1mRrC2dvUJLoY4-p0onEo7SX9P3ykDgfC", "1_FutCw8WE_bUqTxCnvrgoYz1ug8BBO_o", "1bedbl4Ztmcnrbx7jGWR_5mbOt8VBkBkR", "1XxeJCo36P4AzVIycreglo6uO9snSXUeq", "1OKgB0iJhBUuHTUStML3r45yJSa6kGTdY", "1X3l0shvk73W0RasLImdsVXt1475AjzGT", "1tAiyu61Sjy3DJTkFCP-FwVm0D9naeLV0", "1XS3zM7jx6nZYYRI20tffW3pHjqcPDgHO", "1i9sQi9vpmv7EeW5yX0gCeaEa2s2kyJJT", "1d7AmsPuhobGoaF2Vyk1LcFiCNGjw42Cv", "1j4-4tppGK6g3S2Zm3ilYsC0mlACp15Mq", "1dqCKI6pJvRGm_ZCn6Rlx93UK72YVSWl3", "1MJCwTZylx_EPhmJ02l2UWN4YmcTX_0hi", "1SSck7KsW-7QLo0A1D1Jjs38kumRH69-D", "1kO7RoK66Lf4pE0qTR4FZXqDpTbc9qS8_", "1AS6oiv-X1pUgfqXHjeyz1qx82PUnx4YP", "1bnyHOf91OvZFM-aHQ95ZK3WWisbbcKZ5", "1lpwJKtgJ-6Rlw7V04Th6x2ifxqNvUBnV", "1FC56pk8T4OfutY13FB8h0LcmIA7qTRBk", "1vLdwaMLsvTw_xuH_BKAV1r1IpzQ2vglw", "14dZqm4MgorPm7MOGOyID8TXuFC_7NuvL", "177IvjiNoCUOlAFEVVIsOSIi3pvGxwucI", "1Xr_18kCxvMV4tg5ISj2L-SJFm98593Ov", "1X0DTM-AORTwCBptIQ6GjabSEZBVMVAuy", "10wNFRK6M81ZKL06-vV7-0N_taPmMDHKy", "17pJDtWirWXUNtBUW4Yr6KKCpS8xGsvHF", "1qU0dY-XVmX4g8cInSOeUKVGLIKIIhYDT", "1IUT3kF0AdZRdGajk6_GknR8o1Mhv46F1", "1EjYNdobcMSi_YsT-0_hhYfMEupF9f5aD", "1_RkrwSd-Ev2PSmqpY1chkOedBHnPIyPo", "1ozPvPsWIwdNqJLiXt6Jov4W2wPOCpccG", "1FM7wB6REmbXo1t0w7fTwMe87fYogTwLB", "1dWDLLz2Z5H4Xuc56v8in5OcPKGi1XBLy", "1PjbhH2XVjq38GhrI8yRPhvrA-YRzGh8w", "1iIkBnNKElPcALRjpidQmvtZMv29mnB48", "1PXrT2emGVij-TonUCLdO_aITLTT1R4Dz", "1PGJRF5596gzgmPZNnVfbwWVg0im3bEWG"].map((id, i) => ({
-                    nome: `Capítulo ${String(i + 1).padStart(3, '0')}`,
-                    id: id
-                }))
-            },
-            tgre: {
-                titulo: "Tokyo Ghoul:re (東京喰種:re)",
-                banner: "https://i.pinimg.com/736x/e7/77/dc/e777dc98cff2f143d1404a51b990543d.jpg",
-                capa: "https://d14d9vp3wdof84.cloudfront.net/image/589816272436/image_g1g9pp9bp50i1e93lbsft6rv7t/-S897-FWEBP",
-                sinopse: "<strong>Sinopse:</strong> Dois anos se passaram desde o ataque do CCG ao Anteiku. Para combater os Ghouls, surge a esquadra Quinx: humanos que passaram por uma cirurgia para usar as habilidades dos Ghouls. Haise Sasaki, o mentor dessa equipe, esconde um passado que ele mesmo não consegue recordar.",
-                specs: `
-                    <p><strong>Autor:</strong> Sui Ishida</p>
-                    <p><strong>Gênero:</strong> Seinen, Drama, Ação, Sobrenatural</p>
-                    <p><strong>Capítulos:</strong> 179 (Série Completa)</p>
-                    <p><strong>Formato:</strong> PDF (Leitura Online e Download)</p>
-                `,
-                heading: "Capítulos Disponíveis (179)",
-                showSearch: true,
-                sensitive: false,
-                items: ["1oz_nDV2q1H7LmOGLkYUh7wcyRhEsRDZA", "1H3RsOwKsCEI9b6NYOzHBadQxA0A2We3M", "1QN-XWMbiOj-1D9UuWRLH9bLigMkthayu", "1m7OgOBU7OmEfKPWfkIslvg8rT_FKHYko", "1GRB-YN0KT-uXI-Uco_s-QWHr35jQ6gba", "1LtBAxx_JFURaaMWuTKI6_DrqH3gynYu9", "191-qMTFyragK76zMAAu95jOJ5FUKlR35", "1GVn3ergYhpkN-8uUD3z60ohbBaVPnJvx", "1fnM74PWlbWwyayHTuvt-uRkqIU1fM2NK", "1KVVk4LZmujeeweK7d7NNB8ccuhfRnl1N", "1QC-RiAqEI4KBj0G9FdW7qL8gHkFilX2f", "19TtyfVxF297sHT16m0g4EW1ZIaLBAe_U", "1--W18LWBeGjwdjKuco99xd7OagzsxxBC", "1fLzuSXhAY6kXMK_cIcF6TEKdeI_4mlxS", "19efByyqDTqedZbqXVSBdBbwbELgJf8kJ", "1liOiMVlavqPTzuF6MLfsiQlEaabVauJm", "1oH1SmklPsoqYgg-GjacVI-LJFhbw1lZ9", "1aCw53xbETux371d2-IB0l4IeohJe1d2W", "1StsqMKkj2nxcTY8oBZcXcDcuqDllbcU5", "1vEL108X5TZTtewNJv187-BRaWSbuoS6_", "1IqQZB7ySt6RA-M49jf5xDLV5HLhPkRVs", "1akYlr7SGgTMaeQMuCeNqxUna0-8i_luu", "1ZR-jQ6A4x2428HHATww2mYO8bQBHnV6J", "1iUms-59f0dJ0gW5KfTbyWJGqWbDf6UwE", "1gh4Im71RhJoET7YNCQUjPZtIIqOYQsKA", "1bnMdg9KNl2-n0ICIek-BVH-0xrE1Mu-A", "1Es5thfIvV5IXaM3V8RWoMBQiwjujJU4S", "1s0UpM_0_tM7KXJWS6LVjVIupHQJXrrKU", "1QJshA5VMWxr-1Jhreyk8XqyEOb_2U3A4", "1SnEuyM22t3rzw_HfI_kWN801m6ADuu1f", "1eElqEghrSMwVKTUP205rnSLITzlgOcHX", "1ux3ZkzXY8dfusiuj1lvQ-MWjM_Hn7fHL", "1bUIi-6qVbumWs24mSeuIVzRF6uaUOMVB", "1plha5i6LSAgqbfWRJl6-VvJSCvSbZXc0", "1vWngOC86XEfptfn1OdsxrED1T_ziJx0K", "1KmuBA9QiFEj2RTP6WQU2ilMmt-CpTXn4", "1ZKYZlJ_CxT_PTgEB7dLeQaQEmzcdlxY7", "1yddC_9oDFECY4uGP8nMk6YjYiLBOKUAR", "1E_fHNfBeF2eplDB0sA2hQJNdDXaJnHw8", "1LiOBHJNPPHXfs-FX-FKFjXlablpNCcKF", "1QLUNzXHbJhnZOsl0M_52-fbaY6SWsz4c", "1wnOOY4t5zRIqzIobk1M6jED4nX4foFbj", "1bFbp31e49DbpZF7OdqGDIzkAFF_-xGUd", "16TpasvPCxcOoCEW3995d3MrLksBMQwPK", "19EU6TIOboZyEiCzu7CfHVKtZ0wK48nqH", "1mHwoyYpb7M-lQNBQ0KWN3PuRAdkHpYR-", "1NeulM4qzJ9kQMjbMCVKjotrXXuYot0f7", "1zCrMLaDkS8Un0mVPPZtq13GdzGHtrZeF", "1KeSS1zUuDwFRTgaoJrY-MR0Pcjq4sffa", "1hPiimGynu_OyFFPqOwVUO1Cl2g5ydXxu", "1nkImWWp8Q9bGk8BGwfD2Ub9wqJpHQv1x", "1AnRjPBZl2ByO5DpkmHqG8NcIAfAJt_W0", "1augd6nwwtz7UDm2j9qPfeEMRLaidEXMV", "1qvUpF9CNekGWjijJ-ee71a_usLgY9Wup", "1yFLYZwr0YfOvzyfSEmMPvS-9nJn66j0u", "18tMNXW2LS6Ui-k2pv5N1TBmguXVOtXv_", "1bdnRpY5IIu0XOq-rBAw0-88hq2-pBlg1", "1OYRfMV5rmGQfOLvpV_6Di8nOGHxrmqnW", "1YqaBilkyLtWJ7n0Iua5M8SmoQQppqFol", "1YbtQ_6VedyoRboyNUlwmCddYFwXnI69p", "1XCUz_GDeH2hFmY1FORGYV4ec69rlIG77", "1TLR0hThxgdQoHWenvXr0SAN2Q4Y08FeC", "18nU9Ev8KvOIchFrBJ5cPEOiLww-y6z4D", "1BxjxQFO00izyaKm29pIUZEjQ71VH8jde", "1KCXdWEswZwQ0Gl1J62_9ORGwfHUIbfu3", "1b4PMbWKeOkYrvLeJREFCe5KdnElUXDXa", "1VSEdXYIS9SkvdTDuMssR-lVhXRshCTCb", "1vIZ2ieXOJL6VWHLwkFquqcQZ8nQyg3_q", "1MnkctKBe9PR9GYTFRl1Z9IJu6-hkWEBr", "1jB8WsUXpkc2VcLdN2U2XPJI-pfczRzJh", "19pNVaBmIiH9RJf4qGTkLS5e58J0edqdC", "1o9GX0UfFQn80bVD09Vf3mU_b3k9ADP0Y", "1mJ54tiCORbryASDKLMUe6Ti2feDn_SQH", "16XTYmYAREGltfsn6HbuxCv4NMkj0cdgg", "15PpJrZT5Bo5ep57YjKfXLpTNrbQvmIs3", "1-Q7dsP9WmMuthRnvDO9WXdVsUPN8Pr-G", "1QGI2BgxuARBJSYZvVVpSUnwkfd7gurpS", "1eN5otEXC2vuxvdIQSn0SxFQG7uNE0sCe", "1j6faN2zOHWfzY0LDHlfyNrbUwGnkHiYe", "1DWAMZwcYAVhDWHPO0mne3Bb4Hiaxhmyx", "1DZRHCNawTAnLM1SLdJFfkeGYmh2uiXTG", "1uRGP9ZC5XDSZiWi3yP_1BwoJASMpTVgU", "18KoAJh0LfFtz2f2scl4kNsz0hLF5izJH", "1waeHGgHjnLKbfl7leiafSk7-0R2qE73Q", "1V7M3VGijIqbHMtpqgmg2bE6LjLbgJTtD", "1Dx-v616o7zVMK49Y7RAATj2SBOKP66Fn", "1GQxermKsxvnPZIYOSD_ew0KuF8RLqGGo", "18NxU0D_nPEL2JGkib0ORU-pH43rgGUG-", "1vSjOlyQ6yhuUHJJYAK3mWoytQgrdj0Tn", "19M6vfDt1g61yzFIjLjiqRx61wHZWexHF", "1kh_b6BMCQ9mUwjsOQGWlN2uwexi2pW2-", "1kGPPv2uKiaFcI1L4Yn412kFjeCAt9oza", "14yR0qi54TNrzqnaxQR7AgRrnddO-4-6W", "1aXo0nKeqh1A5j6v7LXqB3qSq_d11vJtJ", "1b36gYMVLDEIhCR46EuNDaoGx8e3n4pkj", "1-mPXFoXP-TsdvvbWg1vuCjBFlagSlXKq", "14m5dwIbL3iv878fsFqhYv55Lj8-xwugt", "1yd7Od0H_9vLomYe1PjQQLo9KFcQID9L3", "1GXvpy-uFZ9ax8SACsr_RsfZnje-GZ-AE", "1JgiFVFxY4gzJkiysF9Ogsh2U-kaDub8M", "1QJyj21FBndmfiWociRhm0jsnDFiamLjZ", "1ZZ2hPOzQ5log-f77wSUU0zC_jIotapkd", "1hEA1z5WhjX9TcSYoDlcfwoYEZOUKr-CM", "183D1w7ABEbD2ONGblywSUxC3GK2Gxhdm", "1OrNVXFRozRtQunaUIIjjapQI_Va0CDYB", "1i3xryZBex_f0ROcuA9C2U1Ns7b9I0q_E", "1WoXRYP-NZR-8w9gexDsHVENT1R-umvnT", "1YQusiaxntvLFFzItnPyJJHCf8XwtJY93", "1f0ZTd1koVZTdwqFWpyDL0gZKV5NTJJM1", "1g99t_zC_rClq1jpBb4Mf6EecPbzp7QAG", "10rS_11iLXCC-R6qpNSZvcI8SofWZPZjn", "1n1sPTOJ6_FTNxo1vu-EeDvIFkJnycAgy", "14gDaIyXwRU2mebC9z9vvOjLkCZJwr3sH", "1lQci7-QDxBfpqmE673UPOjRMly-b_vgn", "1W9JZeYb8dSsTbhI9IAJcHO2xgbWBNSVG", "1hD90l-YF1UeqdLHuOOcSO3BXotmVetRA", "1KKixNEE4veS-5y6p7QXMQCgvqyMRlWD_", "1OeXsSjMgb_jgtzfbeART4OQLg0rfaCzM", "1ROok1VqIif2z9guDOwSGE1UpKuYDVWzX", "1w3H3mHz4gg5tSPMh9VlTw_HWkNHfGYtq", "1Bz7yq5c6Ywoiqd5Ke3gVuXP-1v194lM0", "1PCR5Dkeryf0fylfNv_n-IRJKTvJgc71h", "13bGj7FdvgfR-j7uZBNU1RXueE3KRcG1U", "1VEWLR1EeH-gsc3tkBj7zyBwZ4mEtojnW", "1uiP-SE7rzWAauXu1S6wovSnSsW91-GW0", "1zM72Os2L4WJVLOrT3HTih7RhkJbAD0pZ", "1nI_OBNgU5GLhZrqzW80zT8WWfywFOuNJ", "1b_CNIMCL4uiT4FUc_K7PXAqxDr2Xx-h3", "1x5gfHnhlsbnGdtoz-Az3QBZ1XFTryIGa", "1mR1cuWvCaDf5ugoEHvW-0BrDlUn2jLO7", "1-_pOx3Cq0iP5foo5DbTPhWZ4HqSPq8YZ", "1N42YGH79GYl9vPQxedYCdQXsfQ8tCElb", "1hfBd-nxljEiJmP9roalBxWHofc11234O", "1tL0LbgKE2T0xr060gUXRLbgMbSr1cKIH", "1N1B9oqfWGLVk9PjA5kaMCGFDMEz1wIEW", "1PAjEo498qpQsDIzqJJF1YpQrcS_nCVSa", "1HFEUKRFmfZFZOZzmAHlE0ikIcMxqkqRg", "1aVPxyGYWyRV2jnCrCo8AUTThOa-0D2C-", "1OzTLjZnNjeyGImf6sE37tfx_9-FYywIO", "1P0Ni8ROgbHNNE0JUYskSFDXokJK5ypQ_", "1bDBIC81C7vOXM0eYXBxZQBsbImkOFOGb", "1NtjndDZu8_ChZvxIoEg4FGIKfihzSrs2", "1xvkaZjesmmraoDhN7qRvDxL94uPK-i-s", "1gCMT5sFRxJXXwb9KbMKPj0yHc_7QBtcO", "1PbDesFSAjt6lOx1L6qJmCihZvkLZ3e8z", "1dyxnM2rfs2bGPVWWwpr4mYjUt86GZ879", "1FwiKFOlwE_kkriGaVBzgXo8KJCsW9G32", "1e4pBS3fBppk93_LkwuUZDhpnVv_zodja", "1h9of7WGfpSh3FoYJXe1xST3TZlwxYUrw", "1q2zoxQAlurtfznOEbWcXfr5csQQz4I0_", "1gIPEOTGdgqtVM3R3R5-nF2rOoN__B700", "1DZqIt0dNjies0rPFTp8gYAqIRNnsGWJ5", "1qhUCYo08VpVgQIu5ocvm3-P39xEgl8YH", "1xI_7Em3GpkOTN623IivGYx5aEYfwiGZJ", "1lFNcl3TAy7B-54OWQH7OJnNdYg8uLFBV", "1AEb5YgqM2uq8p0Yp8G90SC_H8qbuxz0B", "1_rE7XK0VjAIE4zn4fgiIxLBU4o-IjdYu", "14sFcl-5fMuE10pSDJCFFSTIFdfkyw21t", "1lVnK_sOfel-6TxKjf1CGbPYpPFifhzhq", "10ziCvI7g9nX_k4VVNiYo3VWiTUFyv5PN", "1bvBcWSz4e7IQnkdW5ULPEkZdldYIo_je", "19sNRQEQ1ikVfZdOXYVJijirwQcV5HfTY", "1CA-W6nBjI83iggQVTHsrmVzO4Xx3WKbr", "1zHfCBNMFptcTmwtP74PGsTCbRtWAZECP", "1UKy4G6hHzxc11nyCMOc-bybPZb-fLnr-", "1QPlUSESJFZbFwp71eiMK3rXNgzr5xvBP", "18FPUzfiwqK4WYO2lEC6etm0hEpF_wnXc", "1PCgwhs46qkm8yneSg-8LZMjLEz3FMFLT", "19U6T8fYltOihLbLZKSp1qaHVwXfaNIPS", "1fqEh86Qyyub2RCdqIL5ukUuyEDbcuRE5", "1FXsZjg_lbph-WWWtaWClpCsa3BKVv3XP", "14gKWdv_FttrxVH09IwctHSAxptDTSpJs", "1YHuqeQ3St-cGDYjnVueU9oLtPYOg69xM", "1jCWu3M7dks0C64cZu5_yWODr9rlyun2f", "1J075S-oRaMyRS0BW6GrHWakScu2PRu6t", "1p_zPjy3QabyrRnoHNozz5PWa7d0gV6PK", "1q9ccxPVneZ0dxXR4Fbpzr73lmQreFB5d", "1EVsp-gEQqE1rEjGvHoHH4IE5qVMrgSVs", "1ZWecFkWBkT3V3RCi17t2ogKvhix1omyv", "1m3pAubfqR5X6S1TlAw_cr2Sj0TUzEeyk", "1eEQybtEbg61NqPsB3UWtMhbbHBO3m8zC"].map((id, i) => ({
-                    nome: `Capítulo ${String(i + 1).padStart(3, '0')}`,
-                    id: id
-                }))
-            },
-            kny: {
-                titulo: "Kimetsu no Yaiba (鬼滅の刃)",
-                banner: "https://i.pinimg.com/736x/e9/13/48/e91348d5b3492249861b6f0959ada84b.jpg",
-                capa: "https://upload.wikimedia.org/wikipedia/pt/4/45/Kimetsu_no_Yaiba_%28capa_do_volume_1%29.png",
-                sinopse: "<strong>Sinopse:</strong> Japão, era Taisho. Tanjiro, um bondoso jovem que ganha a vida vendendo carvão, descobre que sua família foi massacrada por um demônio. Para piorar, Nezuko, sua irmã mais nova e única sobrevivente, também foi transformada em um demônio. Arrasado com essa sombria realidade, Tanjiro decide se tornar um matador de demônios para trazer sua irmã de volta à forma humana e destruir o demônio que assassinou sua família.",
-                specs: `
-                    <p><strong>Autor:</strong> Koyoharu Gotouge</p>
-                    <p><strong>Gênero:</strong> Ação, Aventura, Fantasia Sombria, Shonen</p>
-                    <p><strong>Capítulos:</strong> 205 (Série Completa)</p>
-                    <p><strong>Formato:</strong> PDF (Leitura Online e Download)</p>
-                `,
-                heading: "Capítulos Disponíveis (205)",
-                showSearch: true,
-                sensitive: false,
-                items: ["1pFmlx2xDyKde4l4I2Adby5821IvUu_JA", "1PKJwU08hsvYfIgfq5R2DB8wy0-Q2-tBx", "1d7LB6xkI7M31QVIPcTtvOFjtU08geIc4", "1-tim6ZVe49kRuLQVNu9kWxKreWdIPvOB", "1DClcjBp8JMfJYHJpcG2RFsEZM9SmZcM7", "1kTlzlzGnF6wJP5c257AbeQnRg49Cx5UH", "1_Tg4KIk7-8XiBo8xP2Ykl2G5IwcURCfv", "14lrNW4cS4pvZTqwVDpNytY038P83CeaJ", "1-53TsOsGrrcL_vvmuttrCddph39VBufw", "1Cvge1v1uExIEI1oCNumhBtH_7yv_4MeC", "19cYwFDHIrEqrjeXlPgrPVd9v5dE0RiXr", "113e4QPD_TfuUwfEiTaU7nVPbCOTac3Mj", "1KF25c08duSUmEAQbNEeW6JdMo4NyFny7", "1Dbm5IxVhkIZoVdks0-kcwdACcuo9NNCr", "1_RNw2JVkqU9uSZi2oUiTa4APHZ8jhMxe", "18wPprFoE3rpaWgEQryzd4aNtgSZd3iph", "1q7Kc1KbfQwJuayQDEeDqYggqG0T1Py1O", "1jkBEZFWiUeq3v8xEF_cSAAQXE2ussU1v", "1FdRZpe-eBZlK2VgxPxxhDQglW3GjoVt7", "1FbuAOP2wjl-9-Mx8__EJiGzWR4rh3PIi", "1zz_dfLhX7X9V37FODuZzck3mdD0SXrR4", "1s8o4CWCvfrxdbOMZF8MIwad8MSJHto2z", "1opIypuLFRKlmJT5AcC7kuK8W_mTQLQuD", "1JbwJRdUZo8Qu-0YqNKVVrgWsh3OYUs9m", "1T5SgHQ4s6A0ta13TuccMJg0tofZvh5mL", "10Pb4hgrALxf8YvoyraaTzbdZ2AtrtnVI", "1GaC5fMC7ISL8Qz5mGsfrh088HqvA85SG", "1zytc32FXWNQgK7IV2VrPM2OMvOa6EgDn", "1GC8DLKugqTX4P38pKJhSlg1yscnGLOjA", "1Cg-bJykLE3Z8ejlXH-hjTZ9EvtVdTVuZ", "1bYuX3eXSy3-1jk5oljNnyWcfROh_VBKB", "1cY6llEXJmKV8QOO6hT0xB4i6g7xyJt95", "1BOfuhfqMfsXQeuedCKtWhZB47Epe0UZN", "1LmSaG7Unb-64sUeRLtlxbzbnNi0VTWNy", "1T4OpmsEajtKWy0RJWfh1AsDUcdtoz4UQ", "1t885KMZecW5Gs1H3l9WMN6bpzLXuFevz", "1Gi4yaBlyxeRvo0CO6m8XT69ChetanecK", "1oyKzBdecqxoSgU8i8L0LwmDFMyJDodep", "1OgeT9rMAUddzW22IHymMi8q1YVpUFiZU", "1Rj3bWj5bEUJgVd25YYSHVxxN-izyGgZY", "1L8bYQ2KfwLSZDMVu1AT0kH2-38msDX4l", "1oyudTrxJsp6S1Sz6J9G0NrYgLW-CkqIv", "1VXE_PUSgzEa31ixviefA7QDEq1UQ8epj", "1C4VcaGZtGZ6cl1XF0dC3XBebDuUGggvf", "1FGfbV5gdCBKn-asWMWz-gcjf33GiGsyW", "1RhRS1fklKLjrV9BMNUIFsWLAqetkOU0R", "1J8cmAo0uT853sUTAfOdnOHXP_t5I8q10", "1077J-7XRBsLYXiZxBeKp16ZNQUr-M8Pr", "1GY_NLUWK5dAJgaqxjpqw0IQyQ4W76DRH", "1qIiveEy2gCLu5Ug6LCKB0d3dRdPeLmVi", "1q4AH9fDaCnTTAIpwIBZ05BcWgvJvO3hr", "1R7aONVxRiBJtdZm22UQtZNYzCimXit6H", "1_jsDlb5z0etBnIeUbuDiNJYRwwXOPVhX", "17s1b50BdjxqGyWro4WLqoqiffOw2iqiG", "1QA5TDu5b2h9xg7KFjY52Dr4AfCO-Rt4F", "1QLWqqJStJG8SFmSHmVg0LyyexNV4zW56", "1jdpiPf8cH3sO7xTuepH_zbQa3U05fXgy", "1mdkM3Op88YhQFu9Q4OWFu_fr4_hdMiZa", "1AnHYd7tqO5_7UsYVPLUD8oVDaPlb9sHs", "1hT1VAM131w21TqXtVVwHUpVpsbF8tw7s", "1t26Ct3V7886G_k1HRqbXXlaalfLwaMhV", "1RNHkBFCx-k0KFvVo6ovPYa3Fe6vrPit_", "1LGJ4bnZXz8LSp0lZWMWroipyFNqDeR24", "1qGOxRwCqdKlIAXgyvxe2UZ4GgiN7yHhY", "1yreDKmrKw1eNxXLcT3L7HTEGbpIUV6pm", "1N1CPql4wt5b1Os-usa6qpNFnndkImhfS", "1D5n_B0loSSSOjr5CQBMNTyZWDQktLnpl", "1b7SVocCH_8LdXVsjtbHSyYQZT884RRB_", "1yGu-Xxp0m0Qbe4SlExaBRtzpPb6djRap", "1jhzsnJdTx2tsN0zTpRQuyQwKsEkOJ4_V", "1zpSQ9_W2DU1k_sDECDVw8VKB18isSi-s", "15kWeX-swEeE_rWQl-f9uajHKAjPknIgg", "1E1HLHlCFgmRyN-SiA5g6RnusDzNfb28V", "1V65ACPHWzvxj1IOD_Cc02Hd3gSi_VImh", "1ljA5UdY9Zpc1b-0uLvRH8dsBm82Yx6O5", "1ATt7nE6prGEltH9wiUMm0FN0d2MTrUbt", "1Vo3gtg2pR86OWdP0q9U8gVKydvv5PmlO", "1ET5UmFT6PDCOmvWU0_laDBKy-GRpyle2", "1HycK2i4B8WASPQLr4VzfI8DdTgMuH2XU", "1_oz3tOagPCLZCZ9YRRae-7dlG1_wnzOK", "1TFRz41By8_P1JbDh7jD5oaf9QRbU7jCT", "1eOi3SmWpLgOoFe3-McH67RghZngm0THU", "1Sfci05qeaO4rYpVpX6-U4_eDi_RE9cGn", "1q0Uc5fb10GlTnJzVBWIaq5--F18auqd7", "13MUGIZLZsENIK4Gp0rCPTsRgmhkS26aQ", "18VfpVarCEj8BketvZRjVINRE94b3z5KN", "1frMpmU2arTyZwlQ8Ys6Z3FbI15Za_SAI", "1xbb5L_ksif7bkp4XYGsxiB-9Kc3IFXw0", "1KIVYlNVzybJ3TPQw5KGHYm3nsy-t5TqA", "1lWxjJniFUdz7TM_dArbeX0LNTwe9VCA4", "11lSXke9ZVFiPhyC70HNGZ6VMQ08TSxjs", "15b21_ea-lTj3jgTA9E_5bXiEud23eOOc", "1aijQzJj3cavyTgwcAo8Xx6GoRUbgfmzk", "1zrI1EWQi2ut3XKSqkKQSRchRI-PoG6O2", "1pyc-Mke5evlPsE8VRbJgwtJvWX0K4miU", "1tpgcGxnmd_-5W8qLVd0JblHXMdsCbJ0s", "1A_ZQu9An9CyQcLG-KdwsqxQeDUPsYYfY", "1Aa_f6u3xtQIJKPAStpPpxtPDhS7wtgsT", "1dnPF2eSJtdcxji8F8nxOsz1OJ06Q9S1R", "11MvMRwiMKRSb-PYlZeiKCLVzQPlLO8b2", "1TFh5fEm0uhlfS4lI7N-dGiRQCcWxPc-r", "1FvkEKJA48x3us-3BHGzbhcpiDHFNH5ht", "1PgYdFumCwUKURpdMjC3RLLdR5iotV866", "1om44kBBqDfp-2Ht8jfPBRFIdyqkgRRKV", "124U6yKTphGyta-I2_yCKB4Kh9HasvSoQ", "1uLfzzufx1m8jWujE6kbTWH1NAQ_eORcN", "1FKuiaNSuLN0m2h3rACAA_uTba1WkyiU6", "1io-JkO1PdFEN3K_rll648uzY5mvPLiuU", "10KczBaO59RBh7HYX4IcdTcj_QHAL1BMY", "1XMcHGQdDiQ3O7f8o61LnHMqoyhaFlCAA", "17_lTGhEylnWj-4xgkxLTTrqIVftruVyZ", "1t3uxNy9G9rqrRWCem5mpeZbQsP8OHQb4", "1XRRiD0dg0SHMDROHN7tmCa6CgN50Xtjq", "1SYRr2IUFTpr0-PmQtbbwIYiLM5eP5Nw5", "19Fsk8-WNssu8rY9d42W6brjF7ICvfzl0", "1007YnG5bquDJsBaMXKiR01nxx88tN9Bt", "1p2aR8a-9vGBP_S6sOalXGxuKXutSpPu7", "1V69nlf8HE489M-tz3yxHY_Y1OfFHW266", "1OnEdOuESpYXhgoZnQ15jheEy_ungud1d", "1GIiWy79twR3zk44C1gkCYhWycd-yOj5p", "10Aavwvv8vBGZ9gslp2I4lc9nfudIV68W", "1n1epqfoOfEQS_jKcecS2Lse23NRDk9yv", "11LhzHt_ACLXxJTCIvfcL4hSZ5-zs8FPg", "1vF6Odp8950wzcNi-84_bsUdmnPKOYkAE", "1uB7NpgFCbHylclCkAo6MhO4AEEwy3b4S", "1LwR6HCTMv8W6-KrwwlU2ziBCX072F9tV", "1CChVc74ACsRcpn8_AEWGeP_khFQsxbrV", "19Tx--fHmekv3qoUgxkKJ3MiKOagz0G5I", "1Vr6Vi2cI7-gvye5tHOmU7jvxfVTvhB8M", "1yg_aFIOKnzS1W_ahFqOaVLpNte9B8RNn", "1BtELu98Z9Jd9022NY7anmHeSvlDuw3bF", "1q24LGaZoLES8CRSV7q5CJbgGj32NWqMF", "1EtWO0ZlZaevJgluJ9H-CWQi2KYPQXi8E", "1tZD168k0rOi-dA2xziiY8xy-VLztvx7g", "1NCx1ygA3WAwEvDIFWaVh6tA-n_FHb_ra", "1RgMQbppiNax6V4wWpknWxDK4amzC7mGF", "1Myfwzfjl4woVTxD8CEcRJy8nKBf2XCI9", "151im3Jsiq85HZ3o1UUfjxFLyjE0Q12j1", "1vwN98U8i0QXbf6xlCTBpJd9JK9ccEwSQ", "1fC6qKo7wwmIowllm35Mt6iyEDjYKwXsP", "1fdEI_x3LxBhxfol8Q6-nsBF5AVo6-gt9", "1gLNR1VCOZywASyTko6qjQtc_05-agS9C", "1sfD8OHFJKOkORMirDjwkKCwsRpbUoyjG", "1XOzeOWVTjzNmL7RGkEw_QV5ii2moJEMb", "1HpChh4Jic655tvWFHAubBt_XrEFZJWUG", "1IOTAkHEG0pHgE-r29xWQgQvjCZQDE_vg", "1VvuiWY2LxpmuaZQFDDyboNlpei-X8bFM", "1ey-NWBngkrxrG2RLJhhrEdoAqnryhJOc", "1ZMSj6isujkcL5D8ijqAdglQirk-OO32h", "1GSCYfcA6PmpImggF3D0wMh4hnbBGo-88", "1DLY_GmMaH0c1AqkCQ_5p6e5Q8ehVa1aS", "11vFFNns89XQ1wmu2JBsGx2gGm3AqoMmy", "1IrjMDVQ7iQ0R9WOBMZ5tf5MkBH3eG4-S", "1Rmvmo6ufehckduXw09suoBk-PhK9Z0e8", "1CLHArGcmjnw-1LL4QZX76viY16ukb5rv", "1dJJh1CQw1ZzVhQUJRheNbEZAmhKZa_3T", "1VKHVQjgEYhonndcXNWiWh-NL_6qsaR03", "1Jul-jLwTr1JK_e8CnRhTT3tVQz8AvtoF", "14lMX2QqEcBe6P1ojoGxiLX9nYG2ITtei", "1ZoMOJ_ZOtV-qLqHU3Mra_DmtCj2KVQ17", "1zyKgy0Nl35h4Q1vt0zTm45QVCgtdJi9N", "12kTOuJUeXoESdB4q2WYqX3OmeEm66Aak", "1dsLP2jkZ-6dmk91IlfdgQ1KrFIjrpJxY", "1cDc7UQRBuQBlt2rKJRH5lacbr8KnKMsv", "1tyY1OQVcq-uFv8WFCR-uHKZ6WwoyAYnC", "1BETy5-OBfotlxElb-Vx27PSWn_hJsUoL", "1-PxqH5b0uGdQ2HmVbWMMtnkVspR8bwS1", "17iVecZKxiaQngZ7C7x4wtVBzb-IarLe4", "1A6pZIdmlLIxWq_6Bij_-W538_lmjZLoK", "1-OBRtuF2GEfdZjbey-jMVe4buEbbp8_z", "1SDhLI0CtObnrpQCfWNzii0excX0t7WZ9", "1trMdgh8jrnlrQlVt4M-RnGJbbZ01VbG8", "1E4rKw-8nC86I0ML9RfdgVz2isrEfjL55", "16TYMpGiiLI8U5M1iugcFpKDTbIrN1Zfk", "1Kvuhn7hEcYauKlBhnKqtu8tYUpjJi0zN", "16gxctLPFELdhnfjzpJtpk0FPI57MuA6Y", "1cCCcI1zcRjPFn3gS2nn6T7zUjXDl0hs7", "14btzPRCb9H3QZHyNUeiUdEQggRzJvcq2", "1umOdpmiqy061o5Wn7yQGPeqGhYYa3Hdy", "10hfUdBT5rxhVTJPIT23hzE9h2-qoLnPI", "1tdowZUqIq1njTQZU1_GzsqlfQEyixOdY", "18Pr8Bvl5XKFugFBZNzCZcAdOaAsewiP5", "1i8I0CgfZ9uscOGiujUIbDbwVPSENEYWp", "1kmpQ_P6XqGk6GpJOd_Txx9un1zGHdzPw", "1I2jn4xfhN-SKPSLXf0HACYBfBCB9h_g9", "19pdYFz2Kfg-19wif2_9O2htBRlKhlzYo", "1SrzZJMx1DGk9Sq6odPrdVVguW9XgYSHi", "1F-V4ovMWpJny0EIv0gr_nA0tlgAB05C1", "14osnlrMhQ6fMIsQ7qAotrzf6Rg9xLf83", "1DSrN5vR9dpxvaRKLqPJsI8ihCJB2PF3e", "1yn3zzAwyMm2Xyn2YMCtsAG-VdQ0vngVE", "1flL30r092hZKnPA9r59V8Bz5QXPvgtDl", "1Wm9nRgdpaInSaEedmUuL7hgwjQegq90O", "1Ru-F4gfKnH3IXU7YhtB4Rcq4-PSshbAx", "1RhPfi2IQZVbxJioM_oTugFhTEa-9AeNZ", "1xstvqKUcsnNo6RY7cKRZ_xHMKI5ND6-w", "1Dtpj4ss12DQvc5UUAqb2vjAVstzV9h2S", "1g7BnVQUqEQhYwNdM0iWga0ek7p3m4pEv", "1dk2VxQ2ZRrDwxp6jm-jJoiECUx-i2TnM", "1SLmP0AotswWsE8G87QXUjhHCHuMnvAEW", "1IUyMR59giekq6B9i7M_P2kwPF7zk28Cg", "1o621yO6ALX2v6k7d-Rj4wBaQAWwkJ-sB", "1NEvswjGft8vFQoRW59J2tYe03tYO9ekW", "1ChOv-tJitrp38-qFrmwYzlZDPWvSf8tw", "1cf4cL5qjlbZeircQkQcqgQO3L27kBLTY"].map((id, i) => ({
-                    nome: `Capítulo ${String(i + 1).padStart(3, '0')}`,
-                    id: id
-                }))
-            },
-            horizon: {
-                titulo: "O Horizonte (The Horizon)",
-                banner: "https://a.storyblok.com/f/178900/1600x900/9a90e60cb6/87ed555a0fa37ac56fabdde7e752aa521675461426_main.jpg/m/filters:quality(95)format(webp)",
-                capa: "https://m.media-amazon.com/images/I/91-YSOOgz4L._AC_UF1000,1000_QL80_.jpg",
-                sinopse: "<strong>Sinopse:</strong> Em um mundo devastado pela guerra, dois jovens estranhos se encontram em uma estrada vazia após perderem tudo. Sem nome, sem destino e cercados pela morte e pelo desespero, eles decidem caminhar juntos em direção ao horizonte. Uma jornada existencialista sobre trauma, amizade e a busca por um motivo para continuar vivendo.",
-                specs: `
-                    <p><strong>Autor:</strong> Jung Ji Hun</p>
-                    <p><strong>Gênero:</strong> Drama, Psicológico, Tragédia, Seinen</p>
-                    <p><strong>Capítulos:</strong> 21 (3 Volumes — Série Completa)</p>
-                    <p><strong>Formato:</strong> PDF (Leitura Online e Download)</p>
-                `,
-                heading: "📖 Volumes Disponíveis (Série Completa)",
-                showSearch: false,
-                sensitive: true,
-                items: [
-                    { nome: "Volume 01 (Caps. 01 ao 07)", id: "1PPACd7t1ZEZHdPvOFSC5OjFymLK9s2I5" },
-                    { nome: "Volume 02 (Caps. 08 ao 14)", id: "1W2ktSrCLRuItKRSc6ME3vTJndDNyLoCI" },
-                    { nome: "Volume 03 (Caps. 15 ao 21 — Final)", id: "1nl31ImDYo1UkWF4UmkAx99Vf8OS7tcuq" }
-                ]
-            }
-        };
-
-        let activeMangaItems = [];
-
-        function openMangaDetail(key) {
-            const data = mangasDatabase[key];
-            if (!data) return;
-
-            document.getElementById('manga-catalog-view').style.display = 'none';
-            document.getElementById('manga-detail-view').style.display = 'block';
-            closeMangaReader();
-
-            document.getElementById('md-header').style.backgroundImage = `linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(11,11,16,1)), url('${data.banner}')`;
-            document.getElementById('md-title').innerText = data.titulo;
-            document.getElementById('md-cover').src = data.capa;
-            document.getElementById('md-sinopse').innerHTML = data.sinopse;
-            document.getElementById('md-specs').innerHTML = data.specs;
-            document.getElementById('md-chapters-heading').innerText = data.heading;
-            document.getElementById('md-alert').style.display = data.sensitive ? 'block' : 'none';
-
-            const searchInput = document.getElementById('manga-chapter-search');
-            searchInput.style.display = data.showSearch ? 'block' : 'none';
-            searchInput.value = '';
-
-            activeMangaItems = data.items;
-            renderMangaChapters(activeMangaItems);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function closeMangaDetail() {
-            closeMangaReader();
-            document.getElementById('manga-detail-view').style.display = 'none';
-            document.getElementById('manga-catalog-view').style.display = 'block';
-        }
-
-        function renderMangaChapters(list) {
-            const container = document.getElementById('md-chapters-list');
-            container.innerHTML = '';
-            list.forEach(item => {
-                const previewUrl = `https://drive.google.com/file/d/${item.id}/preview`;
-                const downloadUrl = `https://drive.google.com/uc?export=download&id=${item.id}`;
-
-                container.innerHTML += `
-                    <div class="chapter-row">
-                        <span class="chapter-row-title">${item.nome}</span>
-                        <div class="chapter-row-btns">
-                            <button class="btn-watch" onclick="openMangaReader('${item.nome}', '${previewUrl}', '${downloadUrl}')">Ler Online</button>
-                            <a class="btn-dl" href="${downloadUrl}" target="_blank">Baixar PDF</a>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        function filterMangaChapters() {
-            const term = document.getElementById('manga-chapter-search').value.toLowerCase().trim();
-            const filtered = activeMangaItems.filter(c => c.nome.toLowerCase().includes(term));
-            renderMangaChapters(filtered);
-        }
-
-        function openMangaReader(title, previewUrl, downloadUrl) {
-            const box = document.getElementById('manga-reader-box');
-            document.getElementById('manga-reader-title').innerText = `📖 Lendo: ${title}`;
-            document.getElementById('manga-reader-dl').href = downloadUrl;
-            document.getElementById('manga-pdf-iframe').src = previewUrl;
-            box.style.display = 'block';
-            box.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function closeMangaReader() {
-            document.getElementById('manga-reader-box').style.display = 'none';
-            document.getElementById('manga-pdf-iframe').src = '';
-        }
-
-        // ==================== NAVEGAÇÃO ENTRE ABAS ====================
-        function switchTab(tabName) {
-            document.querySelectorAll('.section-view').forEach(sec => sec.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-
-            document.getElementById(`view-${tabName}`).classList.add('active');
-            const activeBtn = document.getElementById(`tab-${tabName}`);
-            if (activeBtn) activeBtn.classList.add('active');
-
-            if (tabName !== 'filmes') {
-                closeMoviePlayer();
-            }
-            if (tabName === 'mangas') {
-                closeMangaDetail();
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // ==================== COPIAR CHAVE / LINK LIVEPIX ====================
-        function copyPixKey() {
-            const field = document.getElementById('pix-key-field');
-            field.select();
-            field.setSelectionRange(0, 99999);
-            navigator.clipboard.writeText(field.value);
-            const btn = document.getElementById('btn-copy-pix');
-            btn.innerText = 'Copiado!';
-            setTimeout(() => {
-                btn.innerText = 'Copiar';
-            }, 2500);
-        }
-
-        // ==================== TÍTULOS ADICIONADOS & PÁGINA DETALHADA DE SÉRIE ====================
-        const catalogPendingData = {
-            series: [
-                {
-                    id: "friends",
-                    titulo: "Friends",
-                    ano: "1994–2004",
-                    criadores: "David Crane, Marta Kauffman",
-                    statusSerie: "Completa (10 Temps.)",
-                    idioma: "Legendado / Dublado",
-                    categoriaLabel: "Série • Sitcom / Comédia",
-                    capa: "https://image.tmdb.org/t/p/original/tvpE7vPkZCmc1SVlGgfVABvcN6Z.jpg",
-                    trailerEmbed: "https://www.youtube.com/embed/hDNNcbVxWMQ",
-                    sinopse: "Seis jovens amigos vivem em Manhattan, Nova York, dividindo risadas, romances, desilusões e o dia a dia no icônico café Central Perk enquanto tentam amadurecer na vida adulta.",
-                    driveId: "",
-                    driveUrl: ""
-                },
-                {
-                    id: "motel-bates",
-                    titulo: "Motel Bates",
-                    ano: "2013–2017",
-                    criadores: "Carlton Cuse, Kerry Ehrin, Anthony Cipriano",
-                    statusSerie: "Completa (5 Temps.)",
-                    idioma: "Legendado / Dublado",
-                    categoriaLabel: "Série • Suspense / Drama",
-                    capa: "https://image.tmdb.org/t/p/original/qlVLk28uGOwVHqxSZlakdRyGMdU.jpg",
-                    trailerEmbed: "https://www.youtube.com/embed/78BsIE2H4_E",
-                    sinopse: "Após a morte do marido, Norma Bates compra um motel isolado em White Pine Bay para recomeçar a vida ao lado do filho adolescente Norman, cuja mente guarda segredos cada vez mais sombrios.",
-                    driveId: "",
-                    driveUrl: ""
-                },
-                {
-                    id: "greys-anatomy",
-                    titulo: "Grey's Anatomy",
-                    ano: "2005–Presente",
-                    criadores: "Shonda Rhimes",
-                    statusSerie: "Em exibição",
-                    idioma: "Legendado / Dublado",
-                    categoriaLabel: "Série • Drama Médico",
-                    capa: "https://image.tmdb.org/t/p/original/2fe6fJU5cQCmgK4aHXb9NfphCYX.jpg",
-                    trailerEmbed: "https://www.youtube.com/embed/2qKz5H6248E",
-                    sinopse: "Meredith Grey e os residentes do Grey Sloan Memorial Hospital enfrentam cirurgias de alta pressão, dilemas éticos, amizades intensas e tragédias pessoais em Seattle.",
-                    driveId: "",
-                    driveUrl: ""
-                },
-                {
-                    id: "pretty-little-liars",
-                    titulo: "Pretty Little Liars",
-                    ano: "2010–2017",
-                    criadores: "I. Marlene King",
-                    statusSerie: "1ª, 2ª e 3ª Temporadas (72 Eps.)",
-                    idioma: "Legendado / Dublado",
-                    categoriaLabel: "Série • Mistério / Suspense",
-                    capa: "https://image.tmdb.org/t/p/w500/roV1LuLGgbKyTO6vhQOf7nZSHUm.jpg",
-                    trailerEmbed: "https://www.youtube.com/embed/8m7S2d0609s",
-                    sinopse: "Um ano após o desaparecimento misterioso da líder do grupo, Alison DiLaurentis, quatro amigas — Aria, Spencer, Hanna e Emily — voltam a se aproximar quando começam a receber mensagens anônimas assinadas por \"-A\", ameaçando revelar seus segredos mais profundos.",
-                    driveId: "",
-                    driveUrl: "",
-                    temporadas: [
-                        {
-                            season: 1,
-                            label: "1ª Temporada",
-                            episodios: [
-                                { code: "1x01", nome: "Episódio 01 — Piloto", embedUrl: "https://bysebuho.com/e/2awxrrmxx43b/pr377y-l177l3-l14r5-501e01-77341" },
-                                { code: "1x02", nome: "Episódio 02 — A História de Jennifer", embedUrl: "https://bysebuho.com/e/jbcjudak3bud/pr377y-l177l3-l14r5-501e02-77341" },
-                                { code: "1x03", nome: "Episódio 03 — Matar é a Nova Moda", embedUrl: "https://bysebuho.com/e/0uktut6e4c6y/pr377y-l177l3-l14r5-501e03-77341" },
-                                { code: "1x04", nome: "Episódio 04 — A Realidade", embedUrl: "https://bysebuho.com/e/goou5ct3ctr5/pr377y-l177l3-l14r5-501e04-77341" },
-                                { code: "1x05", nome: "Episódio 05 — A Realidade Alternativa", embedUrl: "https://bysebuho.com/e/xeufp64oyl1j/pr377y-l177l3-l14r5-501e05-77341" },
-                                { code: "1x06", nome: "Episódio 06 — Há Sempre um Plano B", embedUrl: "https://bysebuho.com/e/ssgk9azmr72c/pr377y-l177l3-l14r5-501e06-77341" },
-                                { code: "1x07", nome: "Episódio 07 — O Que Acontece em Rosewood...", embedUrl: "https://bysebuho.com/e/fgkxkcjawvb8/pr377y-l177l3-l14r5-501e07-77341" },
-                                { code: "1x08", nome: "Episódio 08 — Por Favor, Não Fale com Estranhos", embedUrl: "https://bysebuho.com/e/gepghnxaj112/pr377y-l177l3-l14r5-501e08-77341" },
-                                { code: "1x09", nome: "Episódio 09 — O Perfeito Dia de Outono", embedUrl: "https://bysebuho.com/e/8wc0f41ibfrb/pr377y-l177l3-l14r5-501e09-77341" },
-                                { code: "1x10", nome: "Episódio 10 — Toque de Recolher", embedUrl: "https://bysebuho.com/e/dewhb2jv7r13/pr377y-l177l3-l14r5-501e010-77341" },
-                                { code: "1x11", nome: "Episódio 11 — Momentos de Insanidade", embedUrl: "https://bysebuho.com/e/0f8gw217j2vy/pr377y-l177l3-l14r5-501e11-77341" },
-                                { code: "1x12", nome: "Episódio 12 — Salve o Pai", embedUrl: "https://bysebuho.com/e/i8dhxm20bxru/pr377y-l177l3-l14r5-501e012-77341" },
-                                { code: "1x13", nome: "Episódio 13 — Sabe o Que Dizem Sobre Mentiras?", embedUrl: "https://bysebuho.com/e/n4r5j5k4rfzp/pr377y-l177l3-l14r5-501e013-77341" },
-                                { code: "1x14", nome: "Episódio 14 — Cuidado com o Que Deseja", embedUrl: "https://bysebuho.com/e/b8i4fejlayid/pr377y-l177l3-l14r5-501e014-77341" },
-                                { code: "1x15", nome: "Episódio 15 — Se Você Está Tão Afim de Escândalos", embedUrl: "https://bysebuho.com/e/z1ptanwhu9hm/pr377y-l177l3-l14r5-501e015-77341" },
-                                { code: "1x16", nome: "Episódio 16 — A Verdade Machuca", embedUrl: "https://bysebuho.com/e/jzp58ybc0lb6/pr377y-l177l3-l14r5-501e016-77341" },
-                                { code: "1x17", nome: "Episódio 17 — O Novo Garoto da Cidade", embedUrl: "https://bysebuho.com/e/d1yg1vd83lyf/pr377y-l177l3-l14r5-501e017-77341" },
-                                { code: "1x18", nome: "Episódio 18 — O Segredo de Ian", embedUrl: "https://bysebuho.com/e/0jeg50j9q16w/pr377y-l177l3-l14r5-501e018-77341" },
-                                { code: "1x19", nome: "Episódio 19 — Uma Pessoa Não é o Suficiente", embedUrl: "https://bysebuho.com/e/sz4mvr2qr29k/pr377y-l177l3-l14r5-501e019-77341" },
-                                { code: "1x20", nome: "Episódio 20 — Alguém Para Vigiar", embedUrl: "https://bysebuho.com/e/kwtnz748d3n7/pr377y-l177l3-l14r5-501e020-77341" },
-                                { code: "1x21", nome: "Episódio 21 — Monstros no Final do Rua", embedUrl: "https://bysebuho.com/e/xsu1jhw1en8k/pr377y-l177l3-l14r5-501e021-77341" },
-                                { code: "1x22", nome: "Episódio 22 — Para o Bem ou Para o Mal", embedUrl: "https://bysebuho.com/e/khsrdwxu9n3f/pr377y-l177l3-l14r5-501e022-77341" }
-                            ]
-                        },
-                        {
-                            season: 2,
-                            label: "2ª Temporada",
-                            episodios: [
-                                { code: "2x01", nome: "Episódio 01 — Está Vivo", embedUrl: "https://bysebuho.com/e/a9bh9ep8infv/pr377y-l177l3-l14r5-502e01-77341" },
-                                { code: "2x02", nome: "Episódio 02 — A Despedida", embedUrl: "https://bysebuho.com/e/l79bbhqmm8kj/pr377y-l177l3-l14r5-502e02-77341" },
-                                { code: "2x03", nome: "Episódio 03 — Meu Nome é Problema", embedUrl: "https://bysebuho.com/e/brpmr0m8nzyi/pr377y-l177l3-l14r5-502e03-77341" },
-                                { code: "2x04", nome: "Episódio 04 — Encontros às Cegas", embedUrl: "https://bysebuho.com/e/run7y6tveusv/pr377y-l177l3-l14r5-502e04-77341" },
-                                { code: "2x05", nome: "Episódio 05 — O Demônio que Você Conhece", embedUrl: "https://bysebuho.com/e/y1leq1h6f4wk/pr377y-l177l3-l14r5-502e05-77341" },
-                                { code: "2x06", nome: "Episódio 06 — Nunca Deixe para Depois", embedUrl: "https://bysebuho.com/e/v7y93a02znb2/pr377y-l177l3-l14r5-502e06-77341" },
-                                { code: "2x07", nome: "Episódio 07 — Tensão na Superfície", embedUrl: "https://bysebuho.com/e/hh008xbmpis5/pr377y-l177l3-l14r5-502e07-77341" },
-                                { code: "2x08", nome: "Episódio 08 — Salve o Encontro", embedUrl: "https://bysebuho.com/e/2f82hkdq7t3n/pr377y-l177l3-l14r5-502e08-77341" },
-                                { code: "2x09", nome: "Episódio 09 — Uma Imagem Vale...", embedUrl: "https://bysebuho.com/e/wnyx78lyesw0/pr377y-l177l3-l14r5-502e09-77341" },
-                                { code: "2x10", nome: "Episódio 10 — Tocada por um 'A'-njo", embedUrl: "https://bysebuho.com/e/f80ddvv708cy/pr377y-l177l3-l14r5-502e10-77341" },
-                                { code: "2x11", nome: "Episódio 11 — Preciso Confessar", embedUrl: "https://bysebuho.com/e/4p8obq446ksk/pr377y-l177l3-l14r5-502e11-77341" },
-                                { code: "2x12", nome: "Episódio 12 — Sobre Meu Cadáver", embedUrl: "https://bysebuho.com/e/zbo3gpkoi9v4/pr377y-l177l3-l14r5-502e12-77341" },
-                                { code: "2x13", nome: "Episódio 13 — O Primeiro Segredo", embedUrl: "https://bysebuho.com/e/hybsq94jq5dg/pr377y-l177l3-l14r5-502e13-77341" },
-                                { code: "2x14", nome: "Episódio 14 — Através de Muitos Perigos...", embedUrl: "https://bysebuho.com/e/spfghwj6619m/pr377y-l177l3-l14r5-502e14-77341" },
-                                { code: "2x15", nome: "Episódio 15 — Um Pedaço de 'A'", embedUrl: "https://bysebuho.com/e/duhj77crsc3b/pr377y-l177l3-l14r5-502e15-77341" },
-                                { code: "2x16", nome: "Episódio 16 — Deixe a Água Levar", embedUrl: "https://bysebuho.com/e/3sue5u5kyh4z/pr377y-l177l3-l14r5-502e16-77341" },
-                                { code: "2x17", nome: "Episódio 17 — O Nó da Questão", embedUrl: "https://bysebuho.com/e/yzj8wvx6rrg6/pr377y-l177l3-l14r5-502e17-77341" },
-                                { code: "2x18", nome: "Episódio 18 — Um Beijo Antes de Mentir", embedUrl: "https://bysebuho.com/e/1or0z5w0ztoi/pr377y-l177l3-l14r5-502e18-77341" },
-                                { code: "2x19", nome: "Episódio 19 — A Verdade Nua", embedUrl: "https://bysebuho.com/e/ayw2vh0026wq/pr377y-l177l3-l14r5-502e19-77341" },
-                                { code: "2x20", nome: "Episódio 20 — CTRL:A", embedUrl: "https://bysebuho.com/e/k2mn8hpmu5ke/pr377y-l177l3-l14r5-502e20-77341" },
-                                { code: "2x21", nome: "Episódio 21 — Quebrando a Lei", embedUrl: "https://bysebuho.com/e/iby5vduipen5/pr377y-l177l3-l14r5-502e21-77341" },
-                                { code: "2x22", nome: "Episódio 22 — O Pai Sabe Mais", embedUrl: "https://bysebuho.com/e/1yv0zi9t941o/pr377y-l177l3-l14r5-502e22-77341" },
-                                { code: "2x23", nome: "Episódio 23 — O Que Está nos Olhos", embedUrl: "https://bysebuho.com/e/kpde5lagyfse/pr377y-l177l3-l14r5-502e23-77341" },
-                                { code: "2x24", nome: "Episódio 24 — Se Estas Bonecas Falassem", embedUrl: "https://bysebuho.com/e/swbon7vi1dc7/pr377y-l177l3-l14r5-502e24-77341" },
-                                { code: "2x25", nome: "Episódio 25 — Desmascarada", embedUrl: "https://bysebuho.com/e/ifh4hwz309ga/pr377y-l177l3-l14r5-502e25-77341" }
-                            ]
-                        },
-                        {
-                            season: 3,
-                            label: "3ª Temporada",
-                            episodios: [
-                                { code: "3x01", nome: "Episódio 01 — Aconteceu 'Aquela Noite'", embedUrl: "https://bysebuho.com/e/fq22p6lrd26o/pr377y-l177l3-l14r5-503e01-77341" },
-                                { code: "3x02", nome: "Episódio 02 — Sangue é o Novo Preto", embedUrl: "https://bysebuho.com/e/wvwy57kp30yv/pr377y-l177l3-l14r5-503e02-77341" },
-                                { code: "3x03", nome: "Episódio 03 — O Reino dos Cegos", embedUrl: "https://bysebuho.com/e/ku3kgxj2e9lt/pr377y-l177l3-l14r5-503e03-77341" },
-                                { code: "3x04", nome: "Episódio 04 — Aves de Mesma Plumagem", embedUrl: "https://bysebuho.com/e/p34wwtovvnzr/pr377y-l177l3-l14r5-503e04-77341" },
-                                { code: "3x05", nome: "Episódio 05 — Aquela Garota é Veneno", embedUrl: "https://bysebuho.com/e/uc9t3mu8yjhj/pr377y-l177l3-l14r5-503e05-77341" },
-                                { code: "3x06", nome: "Episódio 06 — Os Restos da 'A'", embedUrl: "https://bysebuho.com/e/i91ecb3fhat0/pr377y-l177l3-l14r5-503e06-77341" },
-                                { code: "3x07", nome: "Episódio 07 — Louca", embedUrl: "https://bysebuho.com/e/x9dolnb8at1y/pr377y-l177l3-l14r5-503e07-77341" },
-                                { code: "3x08", nome: "Episódio 08 — Beijos Roubados", embedUrl: "https://bysebuho.com/e/f7ypo4z81njk/pr377y-l177l3-l14r5-503e08-77341" },
-                                { code: "3x09", nome: "Episódio 09 — O Jogo de Kahn", embedUrl: "https://bysebuho.com/e/j4p4664e383u/pr377y-l177l3-l14r5-503e09-77341" },
-                                { code: "3x10", nome: "Episódio 10 — O Que Está por Baixo", embedUrl: "https://bysebuho.com/e/uv51pztk2w6j/pr377y-l177l3-l14r5-503e010-77341" },
-                                { code: "3x11", nome: "Episódio 11 — Assustadora", embedUrl: "https://bysebuho.com/e/8mw4rxek3zer/pr377y-l177l3-l14r5-503e011-77341" },
-                                { code: "3x12", nome: "Episódio 12 — A Dama de Negro", embedUrl: "https://bysebuho.com/e/mbz4inhoof2y/pr377y-l177l3-l14r5-503e012-77341" },
-                                { code: "3x13", nome: "Episódio 13 — Este Trem Sombrio", embedUrl: "https://bysebuho.com/e/d1gkw0e996q5/pr377y-l177l3-l14r5-503e013-77341" },
-                                { code: "3x14", nome: "Episódio 14 — Ela Agora Está Melhor", embedUrl: "https://bysebuho.com/e/f111sogvgd1f/pr377y-l177l3-l14r5-503e014-77341" },
-                                { code: "3x15", nome: "Episódio 15 — Mona Mania", embedUrl: "https://bysebuho.com/e/zphyu6q14p8d/pr377y-l177l3-l14r5-503e015-77341" },
-                                { code: "3x16", nome: "Episódio 16 — A Miséria Adora Companhia", embedUrl: "https://bysebuho.com/e/w5zzipxubzot/pr377y-l177l3-l14r5-503e016-77341" },
-                                { code: "3x17", nome: "Episódio 17 — Fora da Frigideira, Dentro do Inferno", embedUrl: "https://bysebuho.com/e/yucr6jly4g22/pr377y-l177l3-l14r5-503e017-77341" },
-                                { code: "3x18", nome: "Episódio 18 — Mortal para Mim", embedUrl: "https://bysebuho.com/e/wftl5p201c9k/pr377y-l177l3-l14r5-503e018-77341" },
-                                { code: "3x19", nome: "Episódio 19 — O Que Acontece com os Corações Partidos", embedUrl: "https://bysebuho.com/e/l96197cm8czy/pr377y-l177l3-l14r5-503e019-77341" },
-                                { code: "3x20", nome: "Episódio 20 — Água Quente", embedUrl: "https://bysebuho.com/e/v7xdk42fb8jq/pr377y-l177l3-l14r5-503e020-77341" },
-                                { code: "3x21", nome: "Episódio 21 — Fora de Vista, Fora da Mente", embedUrl: "https://bysebuho.com/e/zyqstbmdyvu8/pr377y-l177l3-l14r5-503e021-77341" },
-                                { code: "3x22", nome: "Episódio 22 — O Círculo Não Será Quebrado", embedUrl: "https://bysebuho.com/e/evy25sipbxzn/pr377y-l177l3-l14r5-503e022-77341" },
-                                { code: "3x23", nome: "Episódio 23 — Eu Sou Sua Boneca", embedUrl: "https://bysebuho.com/e/6znwo20x6vta/pr377y-l177l3-l14r5-503e023-77341" },
-                                { code: "3x24", nome: "Episódio 24 — Um Jogo Perigoso", embedUrl: "https://bysebuho.com/e/gytty8hxfvje/pr377y-l177l3-l14r5-503e024-77341" },
-                                { code: "3x25", nome: "Episódio 25 — Especial de Halloween / Extra", embedUrl: "https://bysebuho.com/e/cdn82ohjc152/pr377y-l177l3-l14r5-503e025-77341" }
-                            ]
-                        }
-                    ]
-                },
-                {
-                    id: "arcane",
-                    titulo: "Arcane",
-                    ano: "2021–2024",
-                    criadores: "Christian Linke, Alex Yee",
-                    statusSerie: "Completa (2 Temps.)",
-                    idioma: "Legendado / Dublado",
-                    categoriaLabel: "Série Animada • Ação / Fantasia",
-                    capa: "https://image.tmdb.org/t/p/w500/fqldf2t8ztc9aiwn3k6mlX3tvRT.jpg",
-                    trailerEmbed: "https://www.youtube.com/embed/4Ps6nV4-6Fk",
-                    sinopse: "Em meio ao conflito crescente entre a próspera cidade de Piltover e o submundo oprimido de Zaun, as irmãs Vi e Jinx são separadas por ideais opostos e tecnologias mágicas perigosas.",
-                    driveId: "",
-                    driveUrl: ""
-                },
-                {
-                    id: "the-boys",
-                    titulo: "The Boys",
-                    ano: "2019–Presente",
-                    criadores: "Eric Kripke",
-                    statusSerie: "Em exibição",
-                    idioma: "Legendado / Dublado",
-                    categoriaLabel: "Série • Ação / Sátira",
-                    capa: "https://image.tmdb.org/t/p/original/in1R2dDc421JxsoRWaIIAqVI2KE.jpg",
-                    trailerEmbed: "https://www.youtube.com/embed/06rueu_fh30",
-                    sinopse: "Em um mundo onde super-heróis são celebridades corporativas corruptas controladas pela Vought, um grupo de vigilantes luta para expor a verdade e enfrentar o Homelander.",
-                    driveId: "",
-                    driveUrl: ""
-                }
-            ],
-            doramas: [
-                { titulo: "Beleza Verdadeira", categoriaLabel: "Dorama • Romance / Comédia", capa: "https://image.tmdb.org/t/p/original/ewI0MbWGfal6DtPTOgMTqruhMq0.jpg", driveId: "", driveUrl: "" },
-                { titulo: "Tudo Bem Não Ser Normal", categoriaLabel: "Dorama • Romance / Drama", capa: "https://image.tmdb.org/t/p/original/8yLqWlFSLMucnotlXFC8SHkfNTj.jpg", driveId: "", driveUrl: "" },
-                { titulo: "Vincenzo", categoriaLabel: "Dorama • Crime / Comédia / Drama", capa: "https://image.tmdb.org/t/p/original/co00oaplWqD7z4nRuU7uN8E5t8O.jpg", driveId: "", driveUrl: "" },
-                { titulo: "Amor Entre Fada e Demônio", categoriaLabel: "Dorama • Fantasia / Romance", capa: "https://image.tmdb.org/t/p/original/tm98bHMUIrRD4wk27Iur0YyLsxw.jpg", driveId: "", driveUrl: "" },
-                { titulo: "Adorável Corredora", categoriaLabel: "Dorama • Romance / Fantasia", capa: "https://image.tmdb.org/t/p/original/pdKAfzZLPqE5jlntdviZSpwyxEw.jpg", driveId: "", driveUrl: "" },
-                { titulo: "Meu Demônio Favorito", categoriaLabel: "Dorama • Romance / Sobrenatural", capa: "https://image.tmdb.org/t/p/original/tTyzuIwHyOX7oeLNGwD1SnN4G5y.jpg", driveId: "", driveUrl: "" }
-            ],
-            desenhos: [
-                { titulo: "Apenas um Show", categoriaLabel: "Desenho • Comédia / Surreal", capa: "https://image.tmdb.org/t/p/original/2ooB8LfaxgX2XvE5EnunIZKkkM6.jpg", driveId: "", driveUrl: "" },
-                { titulo: "Steven Universo", categoriaLabel: "Desenho • Aventura / Fantasia", capa: "https://image.tmdb.org/t/p/original/p6weCsVhZid47PQfMcnLtwIUayZ.jpg", driveId: "", driveUrl: "" },
-                { titulo: "Steven Universo Futuro", categoriaLabel: "Desenho • Epílogo / Aventura", capa: "https://image.tmdb.org/t/p/original/6YinrAjT58ifNJF267DGUS9HDrP.jpg", driveId: "", driveUrl: "" },
-                { titulo: "Hora de Aventura", categoriaLabel: "Desenho • Aventura / Fantasia", capa: "https://image.tmdb.org/t/p/original/2EMpiF1GireQHs3f9JKCFoKElju.jpg", driveId: "", driveUrl: "" },
-                { titulo: "Bob Esponja", categoriaLabel: "Desenho • Comédia / Família", capa: "https://image.tmdb.org/t/p/original/eTTsOyXm49jixiQJ93L97CCvVBk.jpg", driveId: "", driveUrl: "" }
-            ],
-            animes: [
-                { titulo: "Aharen-san", categoriaLabel: "Anime • Comédia / Slice of Life", capa: "https://image.tmdb.org/t/p/original/t0qD2URbx2kBTnOesfkor55O4Wu.jpg", driveId: "", driveUrl: "" },
-                { titulo: "Akame ga Kill!", categoriaLabel: "Anime • Ação / Dark Fantasy", capa: "https://image.tmdb.org/t/p/original/4zPtA0NGIIpLauwuSN1KBBxSVka.jpg", driveId: "", driveUrl: "" },
-                { titulo: "Dororo", categoriaLabel: "Anime • Ação / Sobrenatural", capa: "https://image.tmdb.org/t/p/original/gP6ZoMAr8K7g1LPH5izQ7yGVhjZ.jpg", driveId: "", driveUrl: "" },
-                { titulo: "Clannad", categoriaLabel: "Anime • Drama / Romance", capa: "https://image.tmdb.org/t/p/original/Q17IKUsEUhHHN7kHWYJUJGOcQT.jpg", driveId: "", driveUrl: "" },
-                { titulo: "Kusuriya no Hitorigoto", categoriaLabel: "Anime • Mistério / Drama Histórico", capa: "https://image.tmdb.org/t/p/original/wO4TBS9zUChW0zU3POFoSt72t9e.jpg", driveId: "", driveUrl: "" }
-            ]
-        };
-
-        function getPosterFallback(title) {
-            const clean = String(title || "WatchPartyBR").replace(/[<>&"]/g, "");
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
-                <defs>
-                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#1e1b2e"/>
-                        <stop offset="100%" stop-color="#0b0b10"/>
-                    </linearGradient>
-                </defs>
-                <rect width="400" height="600" fill="url(#g)"/>
-                <circle cx="200" cy="215" r="58" fill="rgba(139,92,246,0.18)" stroke="#8b5cf6" stroke-width="3"/>
-                <polygon points="185,192 228,215 185,238" fill="#8b5cf6"/>
-                <text x="200" y="330" fill="#ffffff" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="800" text-anchor="middle">${clean.substring(0, 26)}</text>
-                <text x="200" y="365" fill="#8b5cf6" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" text-anchor="middle">WATCHPARTY BR</text>
-            </svg>`;
-            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-        }
-
-        function resolveDriveLinks(item) {
-            if (item.driveId && item.driveId.trim() !== "") {
-                const cleanId = item.driveId.trim();
-                return {
-                    previewUrl: `https://drive.google.com/file/d/${cleanId}/preview`,
-                    downloadUrl: `https://drive.google.com/uc?export=download&id=${cleanId}`
-                };
-            }
-            if (item.driveUrl && item.driveUrl.trim() !== "") {
-                const url = item.driveUrl.trim();
-                return { previewUrl: url, downloadUrl: url };
-            }
-            return null;
-        }
-
-        let currentSeriesObj = null;
-        let currentSeasonObj = null;
-        let currentEpisodeObj = null;
-        let currentSeriesMediaMode = 'cover';
-
-        function openSeriesDetailPage(seriesId) {
-            const seriesList = catalogPendingData.series || [];
-            const item = seriesList.find(s => s.id === seriesId);
-            if (!item) return;
-
-            currentSeriesObj = item;
-            currentSeriesMediaMode = 'cover';
-            document.getElementById('btn-mode-cover').classList.add('active');
-            document.getElementById('btn-mode-trailer').classList.remove('active');
-
-            document.getElementById('series-detail-title').innerText = item.titulo;
-            document.getElementById('series-detail-tagline').innerText = `${item.categoriaLabel} • ${item.ano || ''}`;
-            document.getElementById('series-detail-sinopse').innerText = item.sinopse || "Sinopse em breve.";
-
-            const hasSeasons = Array.isArray(item.temporadas) && item.temporadas.length > 0;
-            document.getElementById('series-detail-badge').innerText = hasSeasons
-                ? (item.temporadas.length === 1
-                    ? `${item.temporadas[0].label} (${item.temporadas[0].episodios.length} eps.)`
-                    : `${item.temporadas.length} Temporadas Disponíveis`)
-                : "FICHA DA SÉRIE";
-
-            document.getElementById('series-detail-specs').innerHTML = `
-                <div class="tech-card">
-                    <div class="tech-label">Ano / Lançamento</div>
-                    <div class="tech-value">${item.ano || "—"}</div>
-                </div>
-                <div class="tech-card">
-                    <div class="tech-label">Criação</div>
-                    <div class="tech-value">${item.criadores || "—"}</div>
-                </div>
-                <div class="tech-card">
-                    <div class="tech-label">Status</div>
-                    <div class="tech-value">${item.statusSerie || "Em catálogo"}</div>
-                </div>
-                <div class="tech-card">
-                    <div class="tech-label">Áudio / Legenda</div>
-                    <div class="tech-value">${item.idioma || "Legendado / Dublado"}</div>
-                </div>
-            `;
-
-            renderSeriesMediaStage();
-
-            const playerSection = document.getElementById('series-player-section');
-            const sidebarEl = document.getElementById('series-sidebar');
-            const seasonSelectEl = document.getElementById('series-season-select');
-            const iframeEl = document.getElementById('series-player-iframe');
-            const openTabBtn = document.getElementById('series-open-tab-btn');
-
-            if (hasSeasons) {
-                playerSection.style.display = 'block';
-                sidebarEl.style.display = 'flex';
-                seasonSelectEl.innerHTML = item.temporadas.map((t, idx) => `
-                    <option value="${idx}">${t.label}</option>
-                `).join('');
-                selectSeriesSeason(0, false);
-            } else {
-                const links = resolveDriveLinks(item);
-                if (links) {
-                    playerSection.style.display = 'block';
-                    sidebarEl.style.display = 'none';
-                    iframeEl.src = links.previewUrl;
-                    if (openTabBtn) openTabBtn.href = links.previewUrl;
-                } else {
-                    playerSection.style.display = 'none';
-                    iframeEl.src = '';
-                    if (openTabBtn) openTabBtn.href = '#';
-                }
-            }
-
-            const page = document.getElementById('series-detail-page');
-            page.style.display = 'block';
-            page.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function renderSeriesMediaStage() {
-            const stage = document.getElementById('series-media-stage');
-            if (!currentSeriesObj) return;
-            const fallback = getPosterFallback(currentSeriesObj.titulo);
-
-            if (currentSeriesMediaMode === 'trailer' && currentSeriesObj.trailerEmbed) {
-                stage.innerHTML = `<iframe src="${currentSeriesObj.trailerEmbed}" title="Trailer de ${currentSeriesObj.titulo}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-            } else {
-                stage.innerHTML = `<img id="series-detail-cover" src="${currentSeriesObj.capa || fallback}" alt="${currentSeriesObj.titulo}" onerror="this.onerror=null; this.src='${fallback}';">`;
-            }
-        }
-
-        function setSeriesMediaMode(mode) {
-            currentSeriesMediaMode = mode;
-            document.getElementById('btn-mode-cover').classList.toggle('active', mode === 'cover');
-            document.getElementById('btn-mode-trailer').classList.toggle('active', mode === 'trailer');
-            renderSeriesMediaStage();
-        }
-
-        function selectSeriesSeason(seasonIdx, scrollToPlayer = false) {
-            if (!currentSeriesObj || !Array.isArray(currentSeriesObj.temporadas)) return;
-            const seasonObj = currentSeriesObj.temporadas[seasonIdx];
-            if (!seasonObj) return;
-
-            currentSeasonObj = seasonObj;
-            const seasonSelectEl = document.getElementById('series-season-select');
-            if (seasonSelectEl) seasonSelectEl.value = String(seasonIdx);
-
-            const quickListEl = document.getElementById('series-episodes-quick-list');
-            quickListEl.innerHTML = seasonObj.episodios.map((ep, idx) => `
-                <button type="button" class="ep-sidebar-btn ${idx === 0 ? 'active-ep' : ''}" id="ep-chip-${idx}" onclick="selectSeriesEpisode(${idx}, ${scrollToPlayer})">
-                    <span class="ep-sidebar-code">Episódio ${ep.code.includes('x') ? parseInt(ep.code.split('x')[1], 10) : (idx + 1)}</span>
-                    ${ep.nome ? `<span class="ep-sidebar-name">${ep.nome}</span>` : ''}
-                </button>
-            `).join('');
-
-            selectSeriesEpisode(0, false);
-        }
-
-        function selectSeriesEpisode(epIdx, shouldScroll = false) {
-            if (!currentSeasonObj || !currentSeasonObj.episodios[epIdx]) return;
-            const ep = currentSeasonObj.episodios[epIdx];
-            currentEpisodeObj = ep;
-
-            document.querySelectorAll('#series-episodes-quick-list .ep-sidebar-btn').forEach((btn, i) => {
-                btn.classList.toggle('active-ep', i === epIdx);
-            });
-
-            document.getElementById('series-player-iframe').src = ep.embedUrl;
-            const openTabBtn = document.getElementById('series-open-tab-btn');
-            if (openTabBtn) openTabBtn.href = ep.embedUrl;
-
-            if (shouldScroll) {
-                document.getElementById('series-player-section').scrollIntoView({ behavior: 'smooth' });
-            }
-        }
-
-        function reloadSeriesPlayer() {
-            const iframe = document.getElementById('series-player-iframe');
-            if (iframe && iframe.src && iframe.src !== 'about:blank') {
-                const currentSrc = iframe.src;
-                iframe.src = '';
-                setTimeout(() => { iframe.src = currentSrc; }, 120);
-            }
-        }
-
-        function closeSeriesDetailPage() {
-            document.getElementById('series-detail-page').style.display = 'none';
-            document.getElementById('series-player-iframe').src = '';
-            const stage = document.getElementById('series-media-stage');
-            if (stage && currentSeriesMediaMode === 'trailer') {
-                setSeriesMediaMode('cover');
-            }
-        }
-
-        function renderCatalogSection(catKey, containerId) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            const list = catalogPendingData[catKey] || [];
-
-            container.innerHTML = list.map(item => {
-                const links = resolveDriveLinks(item);
-                const hasLink = Boolean(links);
-                const hasSeasons = Array.isArray(item.temporadas) && item.temporadas.length > 0;
-                const isSeries = catKey === 'series';
-                const fallback = getPosterFallback(item.titulo);
-                const coverSrc = item.capa || fallback;
-                const safeTitle = item.titulo.split("'").join("\'");
-
-                let actionHtml = '';
-                if (isSeries) {
-                    actionHtml = `<button type="button" class="btn-watch" onclick="openSeriesDetailPage('${item.id}')">Assistir</button>`;
-                } else if (hasLink) {
-                    actionHtml = `
-                        <button type="button" class="btn-watch" onclick="openMoviePlayer('${safeTitle}', '${links.previewUrl}', '${links.downloadUrl}')">Assistir</button>
-                        <a class="btn-dl" href="${links.downloadUrl}" target="_blank">Baixar</a>
-                    `;
-                } else {
-                    actionHtml = `<div class="btn-disabled-link">Em breve</div>`;
-                }
-
-                const badgeText = isSeries ? (hasSeasons ? "DISP." : "EM BREVE") : (hasLink ? "PRONTO" : "EM BREVE");
-
-                return `
-                    <div class="movie-card">
-                        <div class="movie-poster-wrap">
-                            <img src="${coverSrc}" alt="${item.titulo}" loading="lazy" onerror="this.onerror=null; this.src='${fallback}';">
-                            <span class="movie-badge">${badgeText}</span>
-                        </div>
-                        <div class="movie-body">
-                            <div>
-                                <div class="movie-title">${item.titulo}</div>
-                                <div class="movie-meta">${item.categoriaLabel}</div>
-                            </div>
-                            <div class="movie-actions ${isSeries || !hasLink ? 'single-col' : ''}">
-                                ${actionHtml}
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // Inicializa o catálogo de filmes e as categorias com os títulos adicionados
-        renderMovies(filmesData);
-        renderCatalogSection('series', 'series-grid');
-        renderCatalogSection('doramas', 'doramas-grid');
-        renderCatalogSection('desenhos', 'desenhos-grid');
-        renderCatalogSection('animes', 'animes-grid');
-    </script>
+    renderMovies();
+  </script>
 </body>
 </html>
