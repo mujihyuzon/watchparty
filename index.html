@@ -1380,6 +1380,50 @@
             </div>
 
             <div id="movies-grid" class="movies-grid"></div>
+
+            <!-- PÁGINA DETALHADA DO FILME (MESMO LAYOUT DAS SÉRIES, SEM SELETOR DE TEMP/EP) -->
+            <div id="movie-detail-page" class="series-detail-page">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+                    <button type="button" class="btn-back-manga" style="margin-bottom: 0;" onclick="closeMovieDetailPage()">Voltar para Filmes</button>
+                    <span id="movie-detail-badge" class="tag-complete">DISPONÍVEL</span>
+                </div>
+
+                <div class="series-detail-top-grid">
+                    <div class="series-media-column">
+                        <div class="series-cover-box">
+                            <img id="movie-detail-cover" src="" alt="Capa do Filme">
+                        </div>
+                    </div>
+
+                    <div class="series-info-column">
+                        <h3 id="movie-detail-title">Título do Filme</h3>
+                        <div class="series-tagline" id="movie-detail-tagline">Gênero • Ano</div>
+                        <div class="series-tech-grid" id="movie-detail-specs"></div>
+
+                        <div class="series-sinopse-box">
+                            <h4>Sinopse</h4>
+                            <p id="movie-detail-sinopse"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="series-player-section">
+                    <div class="series-player-main">
+                        <div class="series-video-box">
+                            <iframe id="movie-detail-iframe" src="" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                        </div>
+                        <div class="series-actions-bar" style="justify-content: space-between; align-items: center;">
+                            <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0; line-height: 1.4;">
+                                Travou ou deu <strong style="color: var(--text-main);">Erro 232011</strong>? Desative o escudo do navegador (Brave/Opera), extensões de AdBlock ou ative o <strong style="color: var(--text-main);">DNS Seguro</strong> (Google/Cloudflare) nas configurações do navegador.
+                            </p>
+                            <div style="display: flex; gap: 8px; flex-shrink: 0;">
+                                <button type="button" class="btn-player-action btn-player-newtab" onclick="reloadMovieDetailPlayer()">Recarregar player</button>
+                                <a id="movie-detail-open-tab-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-player-action btn-player-newtab">Abrir em nova aba</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- ==================== ABA: SÉRIES ==================== -->
@@ -1926,7 +1970,7 @@
                                 <div class="movie-meta">${movie.catLabel}</div>
                             </div>
                             <div class="movie-actions single-col">
-                                <button class="btn-watch" onclick="openMoviePlayer('${movie.titulo.split("'").join("\\'")}', '${previewUrl}')">Assistir</button>
+                                <button class="btn-watch" onclick="openMovieDetailPage('${movie.titulo.split("'").join("\\'")}')">Assistir</button>
                             </div>
                         </div>
                     </div>
@@ -1966,6 +2010,93 @@
         function closeMoviePlayer() {
             document.getElementById('movie-player-box').style.display = 'none';
             document.getElementById('movie-iframe').src = '';
+        }
+
+        const filmesExtraInfo = {
+            "Barbie": { imdb: "6.8/10", sinopse: "Depois de ser expulsa da Barbieland por ser uma boneca de aparência menos do que perfeita, Barbie parte para o mundo humano em busca da verdadeira felicidade." },
+            "Encanto": { imdb: "7.2/10", sinopse: "Os Madrigal são uma família extraordinária que vive escondida nas montanhas da Colômbia em uma casa mágica. Todos receberam dons únicos, exceto Mirabel — até que a magia da família corre perigo." },
+            "Wonka": { imdb: "7.0/10", sinopse: "Antes de abrir a famosa fábrica de chocolate, o jovem Willy Wonka embarca em uma jornada cheia de invenções, magia e desafios para realizar seu grande sonho." },
+            "Oppenheimer": { imdb: "8.2/10", sinopse: "A história do físico americano J. Robert Oppenheimer, seu papel no Projeto Manhattan e o desenvolvimento da bomba atômica durante a Segunda Guerra Mundial." },
+            "Super Mario Bros. O Filme": { imdb: "7.0/10", sinopse: "Os irmãos encanadores Mario e Luigi são transportados para um mundo mágico e precisam se unir à Princesa Peach e a Toad para impedir Bowser." },
+            "Piratas do Caribe: A Maldição do Pérola Negra": { imdb: "8.1/10", sinopse: "O ferreiro Will Turner se une ao excêntrico pirata Capitão Jack Sparrow para salvar sua amada Elizabeth Swann de uma tripulação amaldiçoada." },
+            "Piratas do Caribe: O Baú da Morte": { imdb: "7.4/10", sinopse: "Jack Sparrow corre para recuperar o coração de Davy Jones e escapar de uma dívida de sangue que o condenaria à servidão eterna." },
+            "Piratas do Caribe: No Fim do Mundo": { imdb: "7.1/10", sinopse: "O Capitão Barbossa, Will Turner e Elizabeth Swann navegam até os confins da Terra para resgatar Jack Sparrow e enfrentar a Companhia das Índias Orientais." },
+            "Piratas do Caribe: Navegando em Águas Misteriosas": { imdb: "6.6/10", sinopse: "Jack Sparrow cruza caminhos com Angelica e é forçado a embarcar no navio do temido Barba Negra em busca da lendária Fonte da Juventude." },
+            "Piratas do Caribe: A Vingança de Salazar": { imdb: "6.5/10", sinopse: "Perseguido pelo fantasmagórico Capitão Salazar, Jack Sparrow precisa encontrar o Tridente de Poseidon para sobreviver." },
+            "Zootopia: Essa Cidade é o Bicho": { imdb: "8.0/10", sinopse: "Na metrópole animal de Zootopia, a coelha policial Judy Hopps se une ao raposo vigarista Nick Wilde para desvendar uma conspiração." },
+            "Zootopia 2": { imdb: "—", sinopse: "Judy Hopps e Nick Wilde retornam para uma nova e perigosa investigação em Zootopia, desvendando novos segredos da cidade." },
+            "Enrolados": { imdb: "7.7/10", sinopse: "Rapunzel, uma jovem de cabelos mágicos presa em uma torre, faz um acordo com o ladrão charmoso Flynn Rider para conhecer o mundo lá fora." },
+            "M3GAN": { imdb: "6.4/10", sinopse: "Uma engenheira de robótica cria uma boneca com inteligência artificial projetada para proteger sua sobrinha órfã, mas a programação sai do controle." },
+            "M3GAN 2.0": { imdb: "—", sinopse: "A continuação do thriller de ficção científica traz novos desafios e ameaças envolvendo a temida boneca de inteligência artificial." },
+            "Nosferatu": { imdb: "7.3/10", sinopse: "Um conto gótico de obsessão entre uma jovem assombrada e um vampiro antigo e aterrorizante apaixonado por ela, causando um horror indescritível." },
+            "A Noiva-Cadáver": { imdb: "7.4/10", sinopse: "Ao ensaiar seus votos de casamento na floresta, o tímido Victor acidentalmente se casa com uma noiva falecida e é levado para o Mundo dos Mortos." },
+            "As Crônicas de Nárnia: O Leão, a Feiticeira e o Guarda-Roupa": { imdb: "6.9/10", sinopse: "Quatro irmãos descobrem um portal dentro de um guarda-roupa que os leva ao reino mágico de Nárnia, dominado por um inverno eterno pela Feiticeira Branca." },
+            "O Ritual": { imdb: "6.3/10", sinopse: "Quatro amigos fazem uma trilha pelas florestas remotas da Suécia em homenagem a um amigo falecido, mas acabam perdidos e perseguidos por uma presença antiga." },
+            "A Empregada": { imdb: "8.1/10", sinopse: "Uma jovem criada é contratada para trabalhar em uma mansão isolada na Coreia nos anos 1930, envolvendo-se em uma trama de sedução, engano e traição." },
+            "Apocalypto": { imdb: "7.8/10", sinopse: "Nos últimos dias da civilização maia, um jovem caçador luta para escapar do sacrifício e atravessa a selva para salvar sua família." },
+            "Steven Universo: O Filme": { imdb: "7.8/10", sinopse: "Dois anos após restaurar a paz no universo, Steven precisa enfrentar uma nova inimiga misteriosa que ameaça destruir toda a vida na Terra." },
+            "A Maldição da Múmia": { imdb: "—", sinopse: "Uma expedição arqueológica desperta forças antigas e perigosas escondidas nas profundezas do Egito." },
+            "Devoradores de Estrelas": { imdb: "—", sinopse: "Um professor de ciências acorda sozinho em uma nave espacial a anos-luz da Terra e precisa usar todo o seu conhecimento para salvar a humanidade." },
+            "O Bom Dinossauro": { imdb: "6.7/10", sinopse: "Em um mundo onde os dinossauros nunca foram extintos, o tímido apatossauro Arlo faz amizade com um garoto humano enquanto tenta voltar para casa." },
+            "Nosferatu (1922)": { imdb: "7.9/10", sinopse: "Clássico do expressionismo alemão em que o Conde Orlok, um vampiro da Transilvânia, leva terror e peste para uma cidade costeira." },
+            "A Fera do Mar": { imdb: "7.0/10", sinopse: "Uma jovem clandestina embarca no navio de um lendário caçador de monstros marinhos, e juntos partem em uma jornada inesquecível por águas desconhecidas." }
+        };
+
+        function openMovieDetailPage(titulo) {
+            const movie = filmesData.find(m => m.titulo === titulo);
+            if (!movie) return;
+
+            const extra = filmesExtraInfo[movie.titulo] || {};
+            const previewUrl = movie.embedUrl ? movie.embedUrl : `https://drive.google.com/file/d/${movie.id}/preview`;
+            const fallback = getPosterFallback(movie.titulo);
+
+            document.getElementById('movie-detail-title').innerText = movie.titulo;
+            document.getElementById('movie-detail-tagline').innerText = `${movie.catLabel} • ${movie.ano}`;
+            document.getElementById('movie-detail-badge').innerText = movie.ano;
+            document.getElementById('movie-detail-cover').src = movie.capa || fallback;
+            document.getElementById('movie-detail-cover').onerror = function () { this.onerror = null; this.src = fallback; };
+            document.getElementById('movie-detail-sinopse').innerText = extra.sinopse || "Sinopse em breve.";
+
+            document.getElementById('movie-detail-specs').innerHTML = `
+                <div class="tech-card">
+                    <div class="tech-label">Ano / Lançamento</div>
+                    <div class="tech-value">${movie.ano || "—"}</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-label">Gênero</div>
+                    <div class="tech-value">${movie.catLabel || "—"}</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-label">IMDb</div>
+                    <div class="tech-value">⭐ ${extra.imdb || "—"}</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-label">Formato</div>
+                    <div class="tech-value">Filme Completo</div>
+                </div>
+            `;
+
+            document.getElementById('movie-detail-iframe').src = previewUrl;
+            const openTabBtn = document.getElementById('movie-detail-open-tab-btn');
+            if (openTabBtn) openTabBtn.href = previewUrl;
+
+            const page = document.getElementById('movie-detail-page');
+            page.style.display = 'block';
+            page.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function reloadMovieDetailPlayer() {
+            const iframe = document.getElementById('movie-detail-iframe');
+            if (iframe && iframe.src && iframe.src !== 'about:blank') {
+                const currentSrc = iframe.src;
+                iframe.src = '';
+                setTimeout(() => { iframe.src = currentSrc; }, 120);
+            }
+        }
+
+        function closeMovieDetailPage() {
+            document.getElementById('movie-detail-page').style.display = 'none';
+            document.getElementById('movie-detail-iframe').src = '';
         }
 
         // ==================== DADOS DOS MANGÁS ====================
@@ -2132,6 +2263,7 @@
 
             if (tabName !== 'filmes') {
                 closeMoviePlayer();
+                closeMovieDetailPage();
             }
             if (tabName === 'mangas') {
                 closeMangaDetail();
@@ -2202,7 +2334,7 @@
                     titulo: "Pretty Little Liars",
                     ano: "2010–2017",
                     criadores: "I. Marlene King",
-                    statusSerie: "1ª, 2ª e 3ª Temporadas (72 Eps.)",
+                    statusSerie: "1ª, 2ª, 3ª e 4ª Temporadas (96 Eps.)",
                     idioma: "Legendado / Dublado",
                     categoriaLabel: "Série • Mistério / Suspense",
                     capa: "https://image.tmdb.org/t/p/w500/roV1LuLGgbKyTO6vhQOf7nZSHUm.jpg",
@@ -2299,6 +2431,36 @@
                                 { code: "3x23", nome: "Episódio 23 — Eu Sou Sua Boneca", embedUrl: "https://bysebuho.com/e/6znwo20x6vta/pr377y-l177l3-l14r5-503e023-77341" },
                                 { code: "3x24", nome: "Episódio 24 — Um Jogo Perigoso", embedUrl: "https://bysebuho.com/e/gytty8hxfvje/pr377y-l177l3-l14r5-503e024-77341" },
                                 { code: "3x25", nome: "Episódio 25 — Especial de Halloween / Extra", embedUrl: "https://bysebuho.com/e/cdn82ohjc152/pr377y-l177l3-l14r5-503e025-77341" }
+                            ]
+                        },
+                        {
+                            season: 4,
+                            label: "4ª Temporada",
+                            episodios: [
+                                { code: "4x01", nome: "Episódio 01 — 'A' Está Viva", embedUrl: "https://bysebuho.com/e/aiakkre0yojq/pr377y-l177l3-l14r5-504e01-77341" },
+                                { code: "4x02", nome: "Episódio 02 — Vira o Disco", embedUrl: "https://bysebuho.com/e/wkhnawyubjez/pr377y-l177l3-l14r5-504e02-77341" },
+                                { code: "4x03", nome: "Episódio 03 — Gato com Rato", embedUrl: "https://bysebuho.com/e/sny6tl9ukxrg/pr377y-l177l3-l14r5-504e03-77341" },
+                                { code: "4x04", nome: "Episódio 04 — Cara a Cara", embedUrl: "https://bysebuho.com/e/57vpmfpmi2wy/pr377y-l177l3-l14r5-504e04-77341" },
+                                { code: "4x05", nome: "Episódio 05 — Gamma Zeta Die!", embedUrl: "https://bysebuho.com/e/3iiw81fwx70i/pr377y-l177l3-l14r5-504e05-77341" },
+                                { code: "4x06", nome: "Episódio 06 — Sob a Arma", embedUrl: "https://bysebuho.com/e/rq1eiwuge3oy/pr377y-l177l3-l14r5-504e06-77341" },
+                                { code: "4x07", nome: "Episódio 07 — Bater e Correr", embedUrl: "https://bysebuho.com/e/onv1cs2tg9rh/pr377y-l177l3-l14r5-504e07-77341" },
+                                { code: "4x08", nome: "Episódio 08 — O Manual da Menina Culpada", embedUrl: "https://bysebuho.com/e/340obb6klx7g/pr377y-l177l3-l14r5-504e08-77341" },
+                                { code: "4x09", nome: "Episódio 09 — Para Dentro da Profundeza", embedUrl: "https://bysebuho.com/e/e0v2u49edr9x/pr377y-l177l3-l14r5-504e09-77341" },
+                                { code: "4x10", nome: "Episódio 10 — O Espelho Tem Três Faces", embedUrl: "https://bysebuho.com/e/5tlk23jv2785/pr377y-l177l3-l14r5-504e010-77341" },
+                                { code: "4x11", nome: "Episódio 11 — Tragam o Hoedown", embedUrl: "https://bysebuho.com/e/s6vlay0h0f65/pr377y-l177l3-l14r5-504e011-77341" },
+                                { code: "4x12", nome: "Episódio 12 — Agora Você Me Vê, Agora Não", embedUrl: "https://bysebuho.com/e/z73pya046cn1/pr377y-l177l3-l14r5-504e012-77341" },
+                                { code: "4x13", nome: "Episódio 13 — Novo Mundo de Túmulos", embedUrl: "https://bysebuho.com/e/erbc53pyxe4w/pr377y-l177l3-l14r5-504e013-77341" },
+                                { code: "4x14", nome: "Episódio 14 — Quem Está na Caixa?", embedUrl: "https://bysebuho.com/e/312cgol55ns5/pr377y-l177l3-l14r5-504e014-77341" },
+                                { code: "4x15", nome: "Episódio 15 — Teia de Amor", embedUrl: "https://bysebuho.com/e/0cu15a1e5bzf/pr377y-l177l3-l14r5-504e015-77341" },
+                                { code: "4x16", nome: "Episódio 16 — Encontros Imediatos", embedUrl: "https://bysebuho.com/e/149wvin1wg2z/pr377y-l177l3-l14r5-504e016-77341" },
+                                { code: "4x17", nome: "Episódio 17 — Morda a Língua", embedUrl: "https://bysebuho.com/e/m3otbzh8065a/pr377y-l177l3-l14r5-504e017-77341" },
+                                { code: "4x18", nome: "Episódio 18 — Quente Para a Professora", embedUrl: "https://bysebuho.com/e/ym0fqn7kpk9o/pr377y-l177l3-l14r5-504e018-77341" },
+                                { code: "4x19", nome: "Episódio 19 — Peça de Sombra", embedUrl: "https://bysebuho.com/e/d9xfbtzxw97a/pr377y-l177l3-l14r5-504e019-77341" },
+                                { code: "4x20", nome: "Episódio 20 — Queda Livre", embedUrl: "https://bysebuho.com/e/mgyus1nq1i7t/pr377y-l177l3-l14r5-504e020-77341" },
+                                { code: "4x21", nome: "Episódio 21 — Ela Está Desfeita", embedUrl: "https://bysebuho.com/e/9ozyl5qnb0ju/pr377y-l177l3-l14r5-504e021-77341" },
+                                { code: "4x22", nome: "Episódio 22 — Encobrimento", embedUrl: "https://bysebuho.com/e/w8izhf3fzxe1/pr377y-l177l3-l14r5-504e022-77341" },
+                                { code: "4x23", nome: "Episódio 23 — Sem Freio", embedUrl: "https://bysebuho.com/e/hmt97ufhxbgf/pr377y-l177l3-l14r5-504e023-77341" },
+                                { code: "4x24", nome: "Episódio 24 — 'A' é de Respostas", embedUrl: "https://bysebuho.com/e/00xarqsuwufu/pr377y-l177l3-l14r5-504e024-77341" }
                             ]
                         }
                     ]
