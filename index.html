@@ -1999,7 +1999,7 @@
 
         function applyMovieFilters() {
             const term = document.getElementById('movie-search').value.toLowerCase().trim();
-            const filtered = filmesData.filter(m => {
+            const filtered = filmesData.slice().reverse().filter(m => {
                 const matchCat = currentMovieCategory === 'todos' || m.categoria === currentMovieCategory;
                 const matchTerm = m.titulo.toLowerCase().includes(term) || m.catLabel.toLowerCase().includes(term);
                 return matchCat && matchTerm;
@@ -2343,7 +2343,7 @@
                     titulo: "Pretty Little Liars",
                     ano: "2010–2017",
                     criadores: "I. Marlene King",
-                    statusSerie: "1ª, 2ª, 3ª, 4ª, 5ª e 6ª Temporadas (141 Eps.)",
+                    statusSerie: "Completa — 1ª a 7ª Temporadas (161 Eps.)",
                     idioma: "Legendado / Dublado",
                     categoriaLabel: "Série • Mistério / Suspense",
                     capa: "https://image.tmdb.org/t/p/w500/roV1LuLGgbKyTO6vhQOf7nZSHUm.jpg",
@@ -2527,6 +2527,32 @@
                                 { code: "6x18", nome: "Episódio 18 — Queimando Isso", embedUrl: "https://bysebuho.com/e/hjvw0f4oqrwh/pr377y-l177l3-l14r5-506e018-77341" },
                                 { code: "6x19", nome: "Episódio 19 — Você Sentiu Minha Falta?", embedUrl: "https://bysebuho.com/e/4t14k11119wf/pr377y-l177l3-l14r5-506e019-77341" },
                                 { code: "6x20", nome: "Episódio 20 — Silêncio, Pequenas Mentirosas", embedUrl: "https://bysebuho.com/e/3w1c1jl5gd7n/pr377y-l177l3-l14r5-506e020-77341" }
+                            ]
+                        },
+                        {
+                            season: 7,
+                            label: "7ª Temporada",
+                            episodios: [
+                                { code: "7x01", nome: "Episódio 01 — Tic-Tac, Vadias", embedUrl: "https://bysebuho.com/e/ls6t5zq2r9s6/pr377y-l177l3-l14r5-507e01-77341" },
+                                { code: "7x02", nome: "Episódio 02 — Cama, Café e Morte", embedUrl: "https://bysebuho.com/e/0ibpzvafxq94/pr377y-l177l3-l14r5-507e02-77341" },
+                                { code: "7x03", nome: "Episódio 03 — Os Talentosos Sr. e Sra. Rollins", embedUrl: "https://bysebuho.com/e/p89sfv41q0ir/pr377y-l177l3-l14r5-507e03-77341" },
+                                { code: "7x04", nome: "Episódio 04 — Atropelar e Fugir", embedUrl: "https://bysebuho.com/e/9ci78jvpu9pe/pr377y-l177l3-l14r5-507e04-77341" },
+                                { code: "7x05", nome: "Episódio 05 — Junto Com Mary", embedUrl: "https://bysebuho.com/e/p2jjpwcc2x9y/pr377y-l177l3-l14r5-507e05-77341" },
+                                { code: "7x06", nome: "Episódio 06 — Procurada: Viva ou Morta", embedUrl: "https://bysebuho.com/e/rmybc1u8glck/pr377y-l177l3-l14r5-507e06-77341" },
+                                { code: "7x07", nome: "Episódio 07 — Gângsteres Originais", embedUrl: "https://bysebuho.com/e/g2apie7f5ct5/pr377y-l177l3-l14r5-507e07-77341" },
+                                { code: "7x08", nome: "Episódio 08 — Exes e Ohs", embedUrl: "https://bysebuho.com/e/0kwgo01788jq/pr377y-l177l3-l14r5-507e08-77341" },
+                                { code: "7x09", nome: "Episódio 09 — A Ira de Kahn", embedUrl: "https://bysebuho.com/e/nc9z15lrw73b/pr377y-l177l3-l14r5-507e09-77341" },
+                                { code: "7x10", nome: "Episódio 10 — O Cavaleiro Mais Sombrio", embedUrl: "https://bysebuho.com/e/sjrgqkuu7ukm/pr377y-l177l3-l14r5-507e010-77341" },
+                                { code: "7x11", nome: "Episódio 11 — Tempo de Jogo", embedUrl: "https://bysebuho.com/e/k1lxt0evb4j2/pr377y-l177l3-l14r5-507e011-77341" },
+                                { code: "7x12", nome: "Episódio 12 — Estas Botas Foram Feitas para Espreitar", embedUrl: "https://bysebuho.com/e/alnvyp012jda/pr377y-l177l3-l14r5-507e012-77341" },
+                                { code: "7x13", nome: "Episódio 13 — Segure Sua Língua", embedUrl: "https://bysebuho.com/e/9y40uke21hjr/pr377y-l177l3-l14r5-507e013-77341" },
+                                { code: "7x14", nome: "Episódio 14 — Jogo de Poder", embedUrl: "https://bysebuho.com/e/0e4co92iauvw/pr377y-l177l3-l14r5-507e014-77341" },
+                                { code: "7x15", nome: "Episódio 15 — No Olho do Furacão", embedUrl: "https://bysebuho.com/e/rg3o14jxtyfq/pr377y-l177l3-l14r5-507e015-77341" },
+                                { code: "7x16", nome: "Episódio 16 — A Luva Que Balança o Berço", embedUrl: "https://bysebuho.com/e/d7elgo2hp6pq/pr377y-l177l3-l14r5-507e016-77341" },
+                                { code: "7x17", nome: "Episódio 17 — Dirigindo a Sra. Louca", embedUrl: "https://bysebuho.com/e/hfewaqwko7hq/pr377y-l177l3-l14r5-507e017-77341" },
+                                { code: "7x18", nome: "Episódio 18 — Escolha ou Perca", embedUrl: "https://bysebuho.com/e/vk3w9ezmbqjw/pr377y-l177l3-l14r5-507e018-77341" },
+                                { code: "7x19", nome: "Episódio 19 — Adeus, Minha Adorável", embedUrl: "https://bysebuho.com/e/yldcjupol96s/pr377y-l177l3-l14r5-507e019-77341" },
+                                { code: "7x20", nome: "Episódio 20 — Até Que a Morte Nos Separe", embedUrl: "https://bysebuho.com/e/lxs8m6gcm9bd/pr377y-l177l3-l14r5-507e020-77341" }
                             ]
                         }
                     ]
@@ -2820,7 +2846,7 @@
         }
 
         // Inicializa o catálogo de filmes e as categorias com os títulos adicionados
-        renderMovies(filmesData);
+        renderMovies(filmesData.slice().reverse());
         renderCatalogSection('series', 'series-grid');
         renderCatalogSection('doramas', 'doramas-grid');
         renderCatalogSection('desenhos', 'desenhos-grid');
